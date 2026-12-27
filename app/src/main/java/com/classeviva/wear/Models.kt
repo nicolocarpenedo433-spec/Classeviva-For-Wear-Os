@@ -47,7 +47,12 @@ data class GradeItem(
     val periodDesc: String? = null,
     val componentDesc: String? = null,
     val weightFactor: Double? = null
-)
+) {
+    fun uniqueKey(): String {
+        if (evtId != null) return "id_$evtId"
+        return "${subjectDesc.orEmpty()}|${evtDate.orEmpty()}|${displayValue.orEmpty()}|${componentDesc.orEmpty()}"
+    }
+}
 
 data class AgendaResponse(
     val agenda: List<AgendaItem> = emptyList()
@@ -64,7 +69,12 @@ data class AgendaItem(
     val notes: String? = null,
     val authorName: String? = null,
     val subjectDesc: String? = null
-)
+) {
+    fun uniqueKey(): String {
+        if (evtId != null) return "ag_$evtId"
+        return "${evtDatetimeBegin.orEmpty()}|${subjectDesc.orEmpty()}|${notes.orEmpty().take(30)}"
+    }
+}
 
 data class LessonsResponse(
     val lessons: List<LessonItem> = emptyList()
@@ -82,16 +92,66 @@ data class LessonItem(
     val authorName: String? = null
 )
 
+data class AbsencesResponse(
+    val events: List<AbsenceItem> = emptyList()
+)
+
+@Immutable
+data class AbsenceItem(
+    val evtId: Long? = null,
+    val evtCode: String? = null,
+    val evtDate: String? = null,
+    val evtHPos: Int? = null,
+    val evtValue: Double? = null,
+    val isJustified: Boolean = false,
+    val justifReasonCode: String? = null,
+    val justifReasonDesc: String? = null
+)
+
+@Immutable
+data class NoteItem(
+    val evtId: Long? = null,
+    val category: String = "Nota",
+    val evtText: String? = null,
+    val evtDate: String? = null,
+    val authorName: String? = null,
+    val readStatus: Boolean = false
+)
+
+data class NoticeboardResponse(
+    val items: List<NoticeItem> = emptyList()
+)
+
+@Immutable
+data class NoticeItem(
+    val cntId: Long? = null,
+    val cntTitle: String? = null,
+    val cntCategory: String? = null,
+    val pubDT: String? = null,
+    val cntValidFrom: String? = null,
+    val readStatus: Boolean = false
+)
+
 @Immutable
 data class SubjectAverage(
     val subject: String,
     val average: Double,
-    val count: Int
+    val count: Int,
+    val trend: Int = 0 // +1 salendo, -1 scendendo, 0 stabile
 )
 
 data class CachedDashboard(
     val grades: List<GradeItem> = emptyList(),
     val agenda: List<AgendaItem> = emptyList(),
     val lessons: List<LessonItem> = emptyList(),
+    val absences: List<AbsenceItem> = emptyList(),
+    val notes: List<NoteItem> = emptyList(),
+    val notices: List<NoticeItem> = emptyList(),
     val updatedAtEpochMs: Long = 0L
+)
+
+data class NotificationSettings(
+    val gradesEnabled: Boolean = true,
+    val testsEnabled: Boolean = true,
+    val intervalMinutes: Int = 30
 )

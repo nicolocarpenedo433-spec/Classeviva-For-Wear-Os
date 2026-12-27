@@ -12,13 +12,13 @@ android {
         applicationId = "com.classeviva.wear"
         minSdk = 30
         targetSdk = 34
-        versionCode = 2
-        versionName = "2.0"
+        versionCode = 3
+        versionName = "3.0"
     }
 
     buildTypes {
         release {
-            // Compilazione Release (R8 + AOT) per fluidità massima con Jetpack Compose su Wear OS
+            // Build Release (R8 + AOT) firmata con debug keystore: installabile subito e fluida su Wear OS
             isDebuggable = false
             isMinifyEnabled = true
             isShrinkResources = true
@@ -54,15 +54,17 @@ dependencies {
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.animation:animation")
 
-    // Wear OS Compose
+    // Wear OS Compose (1.4.0 stabile)
     implementation("androidx.wear.compose:compose-material:1.4.0")
     implementation("androidx.wear.compose:compose-foundation:1.4.0")
     implementation("androidx.wear.compose:compose-navigation:1.4.0")
 
-    // AndroidX Lifecycle & Activity
+    // AndroidX Core, Lifecycle, Activity & WorkManager (notifiche voti in background)
+    implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.activity:activity-compose:1.9.3")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
+    implementation("androidx.work:work-runtime-ktx:2.9.1")
 
     // Coroutines, Rete & JSON
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")

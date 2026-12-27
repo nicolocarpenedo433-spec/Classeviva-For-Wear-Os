@@ -9,12 +9,12 @@ data class StoredSession(
     val ident: String?,
     val token: String,
     val studentId: String,
-    val fullName: String
+    val fullName: String,
+    val isManualToken: Boolean = false
 )
 
 class SessionStore(context: Context) {
-    // Nota: per maggiore sicurezza su dispositivi condivisi migrare a EncryptedSharedPreferences.
-    private val prefs = context.getSharedPreferences("cvv_wear_prefs", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences("cvv_wear_v3_prefs", Context.MODE_PRIVATE)
     private val gson = Gson()
 
     fun saveSession(uid: String, pass: String, selectedIdent: String?, res: LoginResponse) {
@@ -31,6 +31,19 @@ class SessionStore(context: Context) {
             .putString("token", res.token.orEmpty())
             .putString("studentId", id)
             .putString("fullName", name)
+            .putBoolean("manual_token", false)
+            .apply()
+    }
+
+    fun saveManualTokenSession(token: String, studentId: String, displayName: String) {
+        prefs.edit()
+            .putString("uid", "")
+            .putString("pass", "")
+            .putString("ident", null)
+            .putString("token", token.trim())
+            .putString("studentId", studentId.filter { it.isDigit() })
+            .putString("fullName", displayName.trim().ifBlank { "Studente" })
+            .putBoolean("manual_token", true)
             .apply()
     }
 
@@ -39,13 +52,15 @@ class SessionStore(context: Context) {
     }
 
     fun loadSession(): StoredSession? {
-        val uid = prefs.getString("uid", null) ?: return null
-        val pass = prefs.getString("pass", null) ?: return null
         val token = prefs.getString("token", null) ?: return null
         val studentId = prefs.getString("studentId", null) ?: return null
+        if (token.isBlank() || studentId.isBlank()) return null
+        val uid = prefs.getString("uid", "").orEmpty()
+        val pass = prefs.getString("pass", "").orEmpty()
         val ident = prefs.getString("ident", null)
         val fullName = prefs.getString("fullName", "Studente") ?: "Studente"
-        return StoredSession(uid, pass, ident, token, studentId, fullName)
+        val isManual = prefs.getBoolean("manual_token", false)
+        return StoredSession(uid, pass, ident, token, studentId, fullName, isManual)
     }
 
     fun saveCache(data: CachedDashboard) {
@@ -58,6 +73,47 @@ class SessionStore(context: Context) {
         val raw = prefs.getString("dashboard_cache", null) ?: return null
         gson.fromJson(raw, CachedDashboard::class.java)
     }.getOrNull()
+
+    fun saveKnownGradeKeys(keys: Set<String>) {
+        prefs.edit().putStringSet("known_grade_keys", keys.toSet()).apply()
+    }
+
+    fun loadKnownGradeKeys(): Set<String> =
+        prefs.getStringSet("known_grade_keys", emptySet())?.toSet().orEmpty()
+
+    fun saveUnreadGradeKeys(keys: Set<String>) {
+        prefs.edit().putStringSet("unread_grade_keys", keys.toSet()).apply()
+    }
+
+    fun loadUnreadGradeKeys(): Set<String> =
+        prefs.getStringSet("unread_grade_keys", emptySet())?.toSet().orEmpty()
+
+    fun saveKnownTestKeys(keys: Set<String>) {
+        prefs.edit().putStringSet("known_test_keys", keys.toSet()).apply()
+    }
+
+    fun loadKnownTestKeys(): Set<String> =
+        prefs.getStringSet("known_test_keys", emptySet())?.toSet().orEmpty()
+
+    fun saveNotifSettings(settings: NotificationSettings) {
+        prefs.edit()
+            .putBoolean("notif_grades", settings.gradesEnabled)
+            .putBoolean("notif_tests", settings.testsEnabled)
+            .putInt("notif_interval_min", settings.intervalMinutes.coerceAtLeast(15))
+            .apply()
+    }
+
+    fun loadNotifSettings(): NotificationSettings = NotificationSettings(
+        gradesEnabled = prefs.getBoolean("notif_grades", true),
+        testsEnabled = prefs.getBoolean("notif_tests", true),
+        intervalMinutes = prefs.getInt("notif_interval_min", 30).coerceAtLeast(15)
+    )
+
+    fun saveLastBgCheckMs(ms: Long) {
+        prefs.edit().putLong("last_bg_check_ms", ms).apply()
+    }
+
+    fun loadLastBgCheckMs(): Long = prefs.getLong("last_bg_check_ms", 0L)
 
     fun saveHeadersConfig(config: ApiHeadersConfig) {
         prefs.edit()
@@ -78,7 +134,8 @@ class SessionStore(context: Context) {
         prefs.edit().putString("last_diag", text).apply()
     }
 
-    fun loadLastDiagnostic(): String = prefs.getString("last_diag", "Nessun tentativo ancora").orEmpty()
+    fun loadLastDiagnostic(): String =
+        prefs.getString("last_diag", "Nessun tentativo ancora").orEmpty()
 
     fun clearSession() {
         prefs.edit()
@@ -88,7 +145,12 @@ class SessionStore(context: Context) {
             .remove("token")
             .remove("studentId")
             .remove("fullName")
+            .remove("manual_token")
             .remove("dashboard_cache")
+            .remove("known_grade_keys")
+            .remove("unread_grade_keys")
+            .remove("known_test_keys")
+            .remove("last_bg_check_ms")
             .apply()
     }
 }

@@ -1,7 +1,10 @@
-# Conserva classi e modelli dell'app per Gson e Compose
+# Conserva tutte le classi dell'app (modelli Gson, Activity, Worker)
 -keep class com.classeviva.wear.** { *; }
 
-# Regole per Gson
+# WorkManager: conserva i Worker istanziati via reflection
+-keep class * extends androidx.work.ListenableWorker { *; }
+
+# Gson: conserva annotazioni, generici e campi serializzati
 -keepattributes Signature
 -keepattributes *Annotation*
 -keepattributes EnclosingMethod
@@ -16,7 +19,7 @@
     @com.google.gson.annotations.SerializedName <fields>;
 }
 
-# Dipendenze opzionali di OkHttp / Okio
+# Dipendenze opzionali OkHttp / Okio
 -dontwarn okhttp3.**
 -dontwarn okio.**
 -dontwarn javax.annotation.**
