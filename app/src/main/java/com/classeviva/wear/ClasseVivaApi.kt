@@ -322,13 +322,13 @@ object ClasseVivaApi {
         }
         if (trimmed.contains("<html", ignoreCase = true) || trimmed.contains("<!doctype", ignoreCase = true)) {
             val text = trimmed
-                .replace(Regex("<script[^>]*>[\s\S]*?</script>", RegexOption.IGNORE_CASE), " ")
-                .replace(Regex("<style[^>]*>[\s\S]*?</style>", RegexOption.IGNORE_CASE), " ")
+                .replace(Regex("<script[^>]*>[\\s\\S]*?</script>", RegexOption.IGNORE_CASE), " ")
+                .replace(Regex("<style[^>]*>[\\s\\S]*?</style>", RegexOption.IGNORE_CASE), " ")
                 .replace(Regex("<[^>]+>"), " ")
-                .replace(Regex("\s+"), " ")
+                .replace(Regex("\\s+"), " ")
                 .trim()
             return if (text.isNotBlank()) "Blocco HTML/WAF: ${text.take(90)}" else "Blocco HTML/WAF"
         }
-        return trimmed.replace(Regex("\s+"), " ").take(120)
+        return trimmed.replace(Regex("\\s+"), " ").take(120)
     }
 }
