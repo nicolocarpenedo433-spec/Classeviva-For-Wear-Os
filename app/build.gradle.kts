@@ -12,12 +12,23 @@ android {
         applicationId = "com.classeviva.wear"
         minSdk = 30
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "2.0"
     }
 
     buildTypes {
         release {
+            // Compilazione Release (R8 + AOT) per fluidità massima con Jetpack Compose su Wear OS
+            isDebuggable = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            signingConfig = signingConfigs.getByName("debug")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+        }
+        debug {
             isMinifyEnabled = false
         }
     }
@@ -39,9 +50,9 @@ android {
 dependencies {
     implementation(platform("androidx.compose:compose-bom:2024.10.01"))
     implementation("androidx.compose.ui:ui")
-    implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.runtime:runtime")
     implementation("androidx.compose.foundation:foundation")
+    implementation("androidx.compose.animation:animation")
 
     // Wear OS Compose
     implementation("androidx.wear.compose:compose-material:1.4.0")

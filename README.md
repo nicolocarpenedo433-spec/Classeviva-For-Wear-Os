@@ -1,23 +1,12 @@
-# ClasseVivaWear
+# ClasseVivaWear 2.0
 
-Progetto Wear OS completo in Kotlin + Jetpack Compose pronto per la compilazione automatica su GitHub Actions (senza installare Android Studio) o in locale.
+Client Wear OS in Kotlin + Jetpack Compose con interfaccia AMOLED ad alto contrasto, cache locale istantanea e compilazione **Release ottimizzata (R8)**.
 
-## Come ottenere l'APK pronto da installare (senza Android Studio)
+## Novità v2.0
+- **Build Release ottimizzata (`isMinifyEnabled`, `isShrinkResources`)**: molta più fluidità rispetto alla v1 Debug.
+- **Scorrimento ghiera/rotellina nativo (`rotaryScrollable`)**, modelli `@Immutable` e `key` uniche nelle liste e rimozione del layer `Vignette`.
+- **Nuovo design AMOLED moderno**: anello media animato in Home, schede con bordi sottili, pulsante mostra/nascondi password, tab *Materie / Ultimi* con barre progresso e note espandibili, Agenda con date in italiano e timeline Lezioni.
+- **Fix diagnostica login HTTP 403**: invio esplicito di `"ident": null` (`serializeNulls()`), header `Accept: application/json`, retry automatico su 403 con User-Agent alternativo, supporto `choices` (profili multipli), schermata **Avanzate / Diagnostica** con risposta reale del server e header personalizzabili.
 
-1. Estrai `ClasseVivaWear.zip`.
-2. Crea un repository **privato** su GitHub (es. `ClasseVivaWear`).
-3. Carica l'intero contenuto della cartella estratta sul repository (puoi usare Git oppure `Add file -> Upload files`; controlla che compaia anche la cartella `.github/workflows/build-apk.yml` — se il browser nasconde i file che iniziano con `.`, attivali in Esplora File oppure crea `.github/workflows/build-apk.yml` via `Add file -> Create new file`).
-4. Apri la scheda **Actions** del repository: partirà automaticamente il workflow **Build Wear OS APK** (in alternativa clicca *Run workflow*).
-5. A compilazione conclusa (circa 2-3 minuti), apri la run verde e scarica l'artifact **`ClasseVivaWear-APK`** che contiene **`app-debug.apk`**.
-
-## Come installare `app-debug.apk` sullo smartwatch
-
-1. Sullo smartwatch: *Impostazioni -> Sistema -> Informazioni -> Versioni* -> tocca **Numero build** 7 volte.
-2. Torna indietro -> *Opzioni sviluppatore* -> attiva **Debug ADB** e **Debug wireless**.
-3. Da PC Windows (con `adb` in Platform Tools):
-   ```powershell
-   adb pair <IP>:<PORTA_PAIRING>
-   adb connect <IP>:<PORTA_DEBUG>
-   adb install app-debug.apk
-   ```
-   *(In alternativa, puoi inviare l'APK direttamente dallo smartphone Android con un'app di sideloading per Wear OS come Wear Installer 2 o Bugjaeger.)*
+## Importante prima di installare la v2.0
+Disinstalla la vecchia app `CVV Wear` v1 dallo smartwatch prima di installare `app-release.apk`, perché ogni run di GitHub Actions genera una chiave debug diversa (`INSTALL_FAILED_UPDATE_INCOMPATIBLE`).
