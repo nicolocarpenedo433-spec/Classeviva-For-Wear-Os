@@ -1,0 +1,26 @@
+name: Bootstrap Fix3
+on:
+  push:
+    paths: [".github/workflows/bootstrap-fix3.yml"]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import pathlib,re
+          for p,ns in [('phone/app/build.gradle.kts','com.wearstudent.phone'),('app/build.gradle.kts','com.classeviva.wear')]:
+              f=pathlib.Path(p);s=f.read_text()
+              s=re.sub(r'namespace\s*=\s*"[^"]*"','namespace = "'+ns+'"',s,1)
+              s=re.sub(r'applicationId\s*=\s*"[^"]*"','applicationId = "com.wearstudent"',s,1)
+              f.write_text(s);print(p,ns)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/bootstrap-fix3.yml
+          git add -A
+          git commit -m "Wear Student: namespace originali, applicationId comune com.wearstudent"
+          git push
