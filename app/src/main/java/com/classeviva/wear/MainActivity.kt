@@ -33,7 +33,7 @@ val VerdeChiaro = Color(0xFF9EB891)
 val VerdePallido = Color(0xFFADB6AB)
 val Sfondo = Color(0xFF10160F)
 
-enum class Schermata(val label: String) {
+@OptIn(ExperimentalWearMaterialApi::class) @Composable fun chipColorsCompat(backgroundColor: Color = Verde, startBackgroundColor: Color? = null, endBackgroundColor: Color? = null, contentColor: Color = Color.White): ChipColors = ChipDefaults.chipColors(backgroundPainter = androidx.compose.ui.graphics.painter.BrushPainter(androidx.compose.ui.graphics.SolidColor(startBackgroundColor ?: backgroundColor)), contentColor = contentColor); enum class Schermata(val label: String) {
     HOME("Home"), OGGI("Orario"), VERIFICHE("Verif."), VOTI("Voti"),
     TASK("Task"), NOTE("Note"), POMODORO("Pomo"), STATS("Stats")
 }
@@ -91,7 +91,7 @@ fun App() {
                             Chip(onClick = { schermata = s },
                                 label = { Text(s.label, fontSize = 12.sp,
                                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal) },
-                                colors = ChipDefaults.chipColors(
+                                colors = chipColorsCompat(
                                     startBackgroundColor = if (selected) VerdeChiaro else VerdeScuro,
                                     contentColor = if (selected) Sfondo else Color.White))
                         }
@@ -102,7 +102,7 @@ fun App() {
                             Chip(onClick = { schermata = s },
                                 label = { Text(s.label, fontSize = 12.sp,
                                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal) },
-                                colors = ChipDefaults.chipColors(
+                                colors = chipColorsCompat(
                                     startBackgroundColor = if (selected) VerdeChiaro else VerdeScuro,
                                     contentColor = if (selected) Sfondo else Color.White))
                         }
@@ -150,10 +150,10 @@ fun App() {
                                 modifier = Modifier.fillMaxWidth()) {
                                 Chip(onClick = { schermata = Schermata.TASK },
                                     label = { Text("$aperte task aperte", fontSize = 14.sp) },
-                                    colors = ChipDefaults.chipColors(backgroundColor = VerdeMedio))
+                                    colors = chipColorsCompat(backgroundColor = VerdeMedio))
                                 Chip(onClick = { schermata = Schermata.POMODORO },
                                     label = { Text("Pomodoro", fontSize = 14.sp) },
-                                    colors = ChipDefaults.chipColors(backgroundColor = Verde))
+                                    colors = chipColorsCompat(backgroundColor = Verde))
                             }
                         }
                         item { Hint("Studio oggi: ${StudyStats.minutiOggi(context)} min · " +
@@ -350,12 +350,12 @@ fun App() {
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Chip(onClick = { flashMode = false },
                                     label = { Text("Schede", fontSize = 14.sp) },
-                                    colors = ChipDefaults.chipColors(
+                                    colors = chipColorsCompat(
                                         startBackgroundColor = if (!flashMode) VerdeChiaro else VerdeScuro,
                                         contentColor = if (!flashMode) Sfondo else Color.White))
                                 Chip(onClick = { flashMode = true; flashShown = false },
                                     label = { Text("Ripasso", fontSize = 14.sp) },
-                                    colors = ChipDefaults.chipColors(
+                                    colors = chipColorsCompat(
                                         startBackgroundColor = if (flashMode) VerdeChiaro else VerdeScuro,
                                         contentColor = if (flashMode) Sfondo else Color.White))
                             }
@@ -387,12 +387,12 @@ fun App() {
                                             flashIndex = (idx - 1 + cards.size) % cards.size
                                             flashShown = false
                                         }, label = { Text("← Prima", fontSize = 14.sp) },
-                                            colors = ChipDefaults.chipColors(backgroundColor = VerdeScuro))
+                                            colors = chipColorsCompat(backgroundColor = VerdeScuro))
                                         Chip(onClick = {
                                             flashIndex = (idx + 1) % cards.size
                                             flashShown = false
                                         }, label = { Text("Dopo →", fontSize = 14.sp) },
-                                            colors = ChipDefaults.chipColors(backgroundColor = VerdeMedio))
+                                            colors = chipColorsCompat(backgroundColor = VerdeMedio))
                                     }
                                 }
                             }
@@ -408,7 +408,7 @@ fun App() {
                                     val selected = m == filtroNote
                                     Chip(onClick = { filtroNote = m },
                                         label = { Text(m, fontSize = 12.sp) },
-                                        colors = ChipDefaults.chipColors(
+                                        colors = chipColorsCompat(
                                             startBackgroundColor = if (selected) VerdeChiaro else VerdeScuro,
                                             contentColor = if (selected) Sfondo else Color.White))
                                 }
@@ -439,7 +439,7 @@ fun App() {
                                     }
                                     Chip(onClick = { favorites = LocalPrefs.toggleFavorite(context, b) },
                                         label = { Text(if (fav) "★" else "☆", fontSize = 16.sp) },
-                                        colors = ChipDefaults.chipColors(
+                                        colors = chipColorsCompat(
                                             startBackgroundColor = if (fav) VerdeChiaro else VerdeScuro,
                                             contentColor = if (fav) Sfondo else Color.White))
                                 }
@@ -479,7 +479,7 @@ fun App() {
                             status = if (ok) "Aggiornato da Notion" else "Niente rete: uso cache"
                         }
                     }, label = { Text("Aggiorna ora", fontSize = 14.sp) },
-                        colors = ChipDefaults.chipColors(backgroundColor = VerdeMedio))
+                        colors = chipColorsCompat(backgroundColor = VerdeMedio))
                 }
                 item {
                     Text(status, fontSize = 11.sp, color = VerdePallido,
