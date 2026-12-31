@@ -462,16 +462,16 @@ fun App() {
     val ping = prefs.getLong("last_ping_ts", 0L)
     item { SectionTitle("Ricezione ⌚") }
     item { GreenCard(onClick = {}, modifier = Modifier.fillMaxWidth()) { Column {
-        Text("Ultimo invio ricevuto", color = Rain300, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+        Text("Ultimo invio ricevuto", color = Color(0xFF9EB891), fontSize = 11.sp, fontWeight = FontWeight.Bold)
         Text(if (last == 0L) "Mai" else fmt.format(java.util.Date(last)), color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Bold)
-        Text("Ultimo ping: " + if (ping == 0L) "mai" else fmt.format(java.util.Date(ping)), color = Rain200, fontSize = 12.sp)
-        Text("Dimensione: " + prefs.getInt("last_bytes", 0) + " byte", color = Rain200, fontSize = 12.sp)
-        Text("Origine: " + (prefs.getString("last_source", "-") ?: "-"), color = Rain200, fontSize = 12.sp)
-        Text("Dati aggiornati: " + data.aggiornato_il, color = Rain200, fontSize = 12.sp)
-        Text("Task: " + data.task.size + " · Bigliettini: " + data.bigliettini.size, color = Rain200, fontSize = 12.sp)
-        Text("App: " + context.packageName, color = Rain200, fontSize = 11.sp)
+        Text("Ultimo ping: " + if (ping == 0L) "mai" else fmt.format(java.util.Date(ping)), color = Color(0xFFADB6AB), fontSize = 12.sp)
+        Text("Dimensione: " + prefs.getInt("last_bytes", 0) + " byte", color = Color(0xFFADB6AB), fontSize = 12.sp)
+        Text("Origine: " + (prefs.getString("last_source", "-") ?: "-"), color = Color(0xFFADB6AB), fontSize = 12.sp)
+        Text("Dati aggiornati: " + data.aggiornato_il, color = Color(0xFFADB6AB), fontSize = 12.sp)
+        Text("Task: " + data.task.size + " · Bigliettini: " + data.bigliettini.size, color = Color(0xFFADB6AB), fontSize = 12.sp)
+        Text("App: " + context.packageName, color = Color(0xFFADB6AB), fontSize = 11.sp)
     } } }
-    item { Text("Dal telefono: Stato watch → Ping, poi Invia dati. Qui deve comparire l'ora.", color = Rain200, fontSize = 12.sp, textAlign = TextAlign.Center) }
+    item { Text("Dal telefono: Stato watch → Ping, poi Invia dati. Qui deve comparire l'ora.", color = Color(0xFFADB6AB), fontSize = 12.sp, textAlign = TextAlign.Center) }
 }
             Schermata.POMODORO -> {
                         item { SectionTitle("Pomodoro") }
