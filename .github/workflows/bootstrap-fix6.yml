@@ -1,0 +1,30 @@
+name: Bootstrap Fix6
+on:
+  push:
+    paths: [".github/workflows/bootstrap-fix6.yml"]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('phone/app/src/main/java/com/wearstudent/phone/WatchSync.kt')
+          s=p.read_text()
+          s=s.replace(chr(10)+'\")',chr(92)+'n\")')
+          p.write_text(s)
+          m=pathlib.Path('phone/app/src/main/java/com/wearstudent/phone/MainActivity.kt')
+          t=m.read_text()
+          t=t.replace('esito=r;Toast.makeText(ctx,r,Toast.LENGTH_LONG).show()}}}','esito=r;Toast.makeText(ctx,r,Toast.LENGTH_LONG).show()}}')
+          m.write_text(t)
+          print('fix6 ok')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/bootstrap-fix6.yml
+          git add -A
+          git commit -m "Wear Student Phone: fix stringhe diagnostica watch"
+          git push
