@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icona tonda Rain Forest: cerchio verde scuro, libro/W verde chiaro, foglia -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#394931"
+        android:pathData="M54,2a52,52 0,1 0,0.1 0z" />
+    <path android:fillColor="#9EB891"
+        android:pathData="M24,38c8,-4 16,-4 24,2c8,-6 16,-6 24,-2v34c-8,-4 -16,-4 -24,2c-8,-6 -16,-6 -24,-2z" />
+    <path android:fillColor="#394931"
+        android:pathData="M48,40v32c-6,-4 -12,-5 -18,-3V42c6,-2 12,-2 18,-2zM60,40c6,0 12,0 18,2v27c-6,-2 -12,-1 -18,3z" />
+    <path android:fillColor="#ADB6AB"
+        android:pathData="M54,34c0,-8 6,-14 14,-15c0,9 -5,15 -14,15z" />
+</vector>
