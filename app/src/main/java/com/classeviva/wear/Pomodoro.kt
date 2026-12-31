@@ -205,10 +205,10 @@ fun PomodoroCard(materie: List<String> = emptyList()) {
                     else applica(state.copy(attivo = true,
                         fineEpoch = System.currentTimeMillis() + rimanenti * 1000L))
                 }, label = { Text(if (state.attivo) "Pausa" else "Avvia", fontSize = 15.sp) },
-                    colors = ChipDefaults.chipColors(backgroundColor = Verde))
+                    colors = chipColorsCompat(backgroundColor = Verde))
                 Chip(onClick = { applica(PomodoroState.reset(state)) },
                     label = { Text("Reset", fontSize = 15.sp) },
-                    colors = ChipDefaults.chipColors(backgroundColor = VerdeMedio))
+                    colors = chipColorsCompat(backgroundColor = VerdeMedio))
             }
             if (!state.attivo && materie.isNotEmpty()) {
                 Spacer(Modifier.height(8.dp))
@@ -218,7 +218,7 @@ fun PomodoroCard(materie: List<String> = emptyList()) {
                         val sel = state.materia == m
                         Chip(onClick = { applica(state.copy(materia = if (sel) "" else m)) },
                             label = { Text(m, fontSize = 12.sp) },
-                            colors = ChipDefaults.chipColors(
+                            colors = chipColorsCompat(
                                 backgroundColor = if (sel) VerdeChiaro else Verde,
                                 contentColor = if (sel) Sfondo else Color.White))
                     }
@@ -228,7 +228,7 @@ fun PomodoroCard(materie: List<String> = emptyList()) {
                         val sel = state.materia == m
                         Chip(onClick = { applica(state.copy(materia = if (sel) "" else m)) },
                             label = { Text(m, fontSize = 12.sp) },
-                            colors = ChipDefaults.chipColors(
+                            colors = chipColorsCompat(
                                 backgroundColor = if (sel) VerdeChiaro else Verde,
                                 contentColor = if (sel) Sfondo else Color.White))
                     }
@@ -244,7 +244,7 @@ fun PomodoroCard(materie: List<String> = emptyList()) {
                         Chip(onClick = {
                             applica(PomodoroState.reset(state, preset.studioMin, preset.pausaMin))
                         }, label = { Text(preset.nome, fontSize = 14.sp) },
-                            colors = ChipDefaults.chipColors(
+                            colors = chipColorsCompat(
                                 backgroundColor = if (selected) VerdeChiaro else Verde,
                                 contentColor = if (selected) Sfondo else Color.White))
                     }
@@ -257,12 +257,12 @@ fun PomodoroCard(materie: List<String> = emptyList()) {
                         val m = (state.studioMin - 5).coerceAtLeast(10)
                         applica(PomodoroState.reset(state, m, (m / 5).coerceAtLeast(2)))
                     }, label = { Text("-5", fontSize = 15.sp) },
-                        colors = ChipDefaults.chipColors(backgroundColor = Verde))
+                        colors = chipColorsCompat(backgroundColor = Verde))
                     Chip(onClick = {
                         val m = (state.studioMin + 5).coerceAtMost(90)
                         applica(PomodoroState.reset(state, m, (m / 5).coerceAtLeast(2)))
                     }, label = { Text("+5", fontSize = 15.sp) },
-                        colors = ChipDefaults.chipColors(backgroundColor = Verde))
+                        colors = chipColorsCompat(backgroundColor = Verde))
                 }
             }
         }
