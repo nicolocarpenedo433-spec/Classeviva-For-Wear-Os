@@ -230,7 +230,7 @@
       "argomento": "Lavoro, potenza, energia"
     }
   ],
-  "task": [],
+  "task": [{"titolo":"Studio Diritto","scadenza":"2027-01-07","materia":"Diritto"},{"titolo":"Guardo Appunti Fisica","scadenza":"2027-01-20","materia":"Fisica"},{"titolo":"Compiti vacanze Matematica","scadenza":"2027-01-07","materia":"Matematica"},{"titolo":"Presentazione ed esercizi Chimica","scadenza":"2027-01-08","materia":"Chimica"},{"titolo":"Studio Storia / Promessi sposi","scadenza":"2027-01-08","materia":"Storia"},{"titolo":"Esercizi p. 367","scadenza":"2027-01-12","materia":""}],
   "bigliettini": [
     {
       "titolo": "Lavoro e potenza",
