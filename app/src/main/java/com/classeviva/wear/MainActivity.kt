@@ -31,7 +31,7 @@ val Verde = Color(0xFF546A50)
 val VerdeMedio = Color(0xFF7E8A6D)
 val VerdeChiaro = Color(0xFF9EB891)
 val VerdePallido = Color(0xFFADB6AB)
-val VerdeSalvia = Color(0xFFABB6A9); val Sfondo = Color.Black
+val VerdeSalvia = Color(0xFFABB6A9); val Sfondo = Color(0xFF10160F)
 
 @OptIn(ExperimentalWearMaterialApi::class) @Composable fun chipColorsCompat(backgroundColor: Color = Verde, startBackgroundColor: Color? = null, endBackgroundColor: Color? = null, contentColor: Color = Color.White): ChipColors = ChipDefaults.chipColors(backgroundColor = startBackgroundColor ?: backgroundColor, contentColor = contentColor); enum class Schermata(val label: String) {
     HOME("Home"), OGGI("Orario"), VERIFICHE("Verif."), VOTI("Voti"),
@@ -71,36 +71,36 @@ fun App() {
         status = if (ok) "Aggiornato da Notion" else "Cache (offline)"
     }
 
-    MaterialTheme(colors = Colors(primary = VerdeChiaro, background = Sfondo, surface = VerdeScuro)) {
+    MaterialTheme(colors = Colors(primary = VerdeChiaro, primaryVariant = Verde, secondary = VerdeMedio, secondaryVariant = VerdeSalvia, background = Sfondo, surface = VerdeScuro, error = VerdePallido, onPrimary = Sfondo, onSecondary = Color.White, onBackground = Color.White, onSurface = Color.White, onError = Sfondo)) {
         Scaffold(timeText = { TimeText() }) {
             ScalingLazyColumn(
                 modifier = Modifier.fillMaxSize().background(Sfondo),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 30.dp),
+                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 34.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 item {
-                    Text("Wear Student", fontSize = 20.sp, fontWeight = FontWeight.Bold,
+                    Text("Wear Student", fontSize = 17.sp, maxLines = 1, fontWeight = FontWeight.Bold,
                         color = VerdeChiaro, textAlign = TextAlign.Center)
                 }
                 // Navigazione: 5 pulsanti grandi, un tocco per schermata.
                 item {
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        modifier = Modifier.padding(vertical = 6.dp)) {
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp)) {
                         Schermata.entries.take(4).forEach { s ->
                             val selected = s == schermata
-                            Chip(onClick = { schermata = s },
-                                label = { Text(s.label, fontSize = 12.sp,
+                            Chip(onClick = { schermata = s }, modifier = Modifier.weight(1f).height(34.dp),
+                                label = { Text(s.label, fontSize = 10.sp, maxLines = 1,
                                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal) },
                                 colors = chipColorsCompat(
                                     startBackgroundColor = if (selected) VerdeChiaro else VerdeScuro,
                                     contentColor = if (selected) Sfondo else Color.White))
                         }
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp)) {
                         Schermata.entries.drop(4).forEach { s ->
                             val selected = s == schermata
-                            Chip(onClick = { schermata = s },
-                                label = { Text(s.label, fontSize = 12.sp,
+                            Chip(onClick = { schermata = s }, modifier = Modifier.weight(1f).height(34.dp),
+                                label = { Text(s.label, fontSize = 10.sp, maxLines = 1,
                                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal) },
                                 colors = chipColorsCompat(
                                     startBackgroundColor = if (selected) VerdeChiaro else VerdeScuro,
@@ -116,7 +116,7 @@ fun App() {
                         val aperte = data.task.count { LocalPrefs.taskKey(it) !in doneTasks }
                         item {
                             Text(String.format("%02d:%02d", now.hour, now.minute),
-                                fontSize = 34.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                                fontSize = 28.sp, maxLines = 1, fontWeight = FontWeight.Bold, color = Color.White)
                         }
                         item {
                             Card(onClick = { schermata = Schermata.OGGI },
@@ -148,11 +148,11 @@ fun App() {
                         item {
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp),
                                 modifier = Modifier.fillMaxWidth()) {
-                                Chip(onClick = { schermata = Schermata.TASK },
-                                    label = { Text("$aperte task aperte", fontSize = 14.sp) },
+                                Chip(onClick = { schermata = Schermata.TASK }, modifier = Modifier.weight(1f).height(36.dp),
+                                    label = { Text("$aperte task", fontSize = 12.sp, maxLines = 1) },
                                     colors = chipColorsCompat(backgroundColor = VerdeMedio))
-                                Chip(onClick = { schermata = Schermata.POMODORO },
-                                    label = { Text("Pomodoro", fontSize = 14.sp) },
+                                Chip(onClick = { schermata = Schermata.POMODORO }, modifier = Modifier.weight(1f).height(36.dp),
+                                    label = { Text("Pomo", fontSize = 12.sp, maxLines = 1) },
                                     colors = chipColorsCompat(backgroundColor = Verde))
                             }
                         }
