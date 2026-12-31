@@ -1,0 +1,19 @@
+name: Bootstrap Fix9
+on:
+  push:
+    paths: [".github/workflows/bootstrap-fix9.yml"]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sed -i 's/Rain200/Color(0xFFADB6AB)/g; s/Rain300/Color(0xFF9EB891)/g' app/src/main/java/com/classeviva/wear/MainActivity.kt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/bootstrap-fix9.yml
+          git add -A
+          git commit -m "Wear Student Watch: fix colori schermata Ricezione"
+          git push
