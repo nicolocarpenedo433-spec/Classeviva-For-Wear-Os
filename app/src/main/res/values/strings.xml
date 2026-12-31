@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Student OS</string>
+    <string name="app_name">Wear Student</string>
     <string name="tile_label">Oggi a scuola</string>
     <string name="complication_label">Prossima lezione</string>
     <string name="tile_tests_label">Verifiche</string>
