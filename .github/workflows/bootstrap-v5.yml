@@ -1,0 +1,76 @@
+name: Bootstrap Student OS Wear v5
+
+on:
+  push:
+    branches: ["main"]
+    paths: ["studentos-wear-v5.zip"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Estrai Student OS Wear v5 e aggiorna la repo
+        run: |
+          set -euo pipefail
+          test -f studentos-wear-v5.zip
+          rm -rf /tmp/v5
+          mkdir -p /tmp/v5
+          unzip -q studentos-wear-v5.zip -d /tmp/v5
+          test -f /tmp/v5/school-data.json
+          test -f /tmp/v5/.github/workflows/build-apk.yml
+          test -f /tmp/v5/app/src/main/java/com/classeviva/wear/MainActivity.kt
+          find /tmp/v5 -type f | sort
+          rm -rf app
+          rm -f build.gradle settings.gradle studentos-wear-v5.zip
+          cp -a /tmp/v5/. .
+          git checkout HEAD -- .github/workflows
+          git ls-files --others --exclude-standard .github/workflows | xargs -r rm -f
+          ls -lh school-data.json genera-json-da-notion.py
+          find app/src -type f | sort
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then
+            echo "Nessuna modifica da committare"
+          else
+            git commit -m "Student OS Wear v5: Notion sync, bigliettini, Pomodoro, voti"
+            git push origin HEAD:main
+          fi
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK 34
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build release APK
+        run: gradle assembleRelease --stacktrace
+
+      - name: Verify APK
+        run: ls -lh app/build/outputs/apk/release/
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: StudentOS-Wear-v5-APK
+          path: app/build/outputs/apk/release/app-release.apk
