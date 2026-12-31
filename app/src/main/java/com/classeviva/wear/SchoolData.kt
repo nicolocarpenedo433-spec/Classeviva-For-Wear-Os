@@ -25,7 +25,7 @@ import java.util.concurrent.TimeUnit
  */
 object SchoolConfig {
     const val DATA_URL =
-        "https://raw.githubusercontent.com/nicolocarpenedo433-spec/Classeviva-For-Wear-Os/main/school-data.json"
+        "https://raw.githubusercontent.com/nicolocarpenedo433-spec/Wear-Student/main/school-data.json"
 }
 
 data class Lezione(val inizio: String, val fine: String, val materia: String, val aula: String = "B_17")
