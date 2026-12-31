@@ -1,0 +1,27 @@
+name: Bootstrap Fix
+on:
+  push:
+    paths: [".github/workflows/bootstrap-fix.yml"]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('phone/app/src/main/java/com/wearstudent/phone/MainActivity.kt')
+          s=p.read_text()
+          s=s.replace('List<JSONObject>=arr','List<JSONObject> = arr')
+          s=s.replace('stato("Errore PDF: ${e.message}")}}}}','stato("Errore PDF: ${e.message}")}}}')
+          p.write_text(s)
+          print('fix ok')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/bootstrap-fix.yml
+          git add -A
+          git commit -m "Wear Student Phone: fix sintassi Liquid Glass"
+          git push
