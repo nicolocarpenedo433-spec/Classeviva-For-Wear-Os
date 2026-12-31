@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.wearstudent"
+    namespace = "com.wearstudent.phone"
     compileSdk = 35
     defaultConfig {
         applicationId = "com.wearstudent"

@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.wearstudent"
+    namespace = "com.classeviva.wear"
     compileSdk = 34
 
     defaultConfig {
