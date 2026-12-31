@@ -31,7 +31,7 @@ val Verde = Color(0xFF546A50)
 val VerdeMedio = Color(0xFF7E8A6D)
 val VerdeChiaro = Color(0xFF9EB891)
 val VerdePallido = Color(0xFFADB6AB)
-val Sfondo = Color(0xFF10160F)
+val VerdeSalvia = Color(0xFFABB6A9); val Sfondo = Color.Black
 
 @OptIn(ExperimentalWearMaterialApi::class) @Composable fun chipColorsCompat(backgroundColor: Color = Verde, startBackgroundColor: Color? = null, endBackgroundColor: Color? = null, contentColor: Color = Color.White): ChipColors = ChipDefaults.chipColors(backgroundPainter = androidx.compose.ui.graphics.painter.BrushPainter(androidx.compose.ui.graphics.SolidColor(startBackgroundColor ?: backgroundColor)), contentColor = contentColor); enum class Schermata(val label: String) {
     HOME("Home"), OGGI("Orario"), VERIFICHE("Verif."), VOTI("Voti"),
@@ -79,7 +79,7 @@ fun App() {
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 item {
-                    Text("Student OS", fontSize = 20.sp, fontWeight = FontWeight.Bold,
+                    Text("Wear Student", fontSize = 20.sp, fontWeight = FontWeight.Bold,
                         color = VerdeChiaro, textAlign = TextAlign.Center)
                 }
                 // Navigazione: 5 pulsanti grandi, un tocco per schermata.
@@ -502,5 +502,5 @@ fun SectionTitle(t: String) {
 
 @Composable
 fun Hint(t: String) {
-    Text(t, fontSize = 13.sp, color = VerdePallido, textAlign = TextAlign.Center)
+    Text(t, fontSize = 13.sp, color = VerdeSalvia, textAlign = TextAlign.Center)
 }
