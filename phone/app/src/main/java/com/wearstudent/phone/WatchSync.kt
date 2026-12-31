@@ -25,20 +25,11 @@ object WatchSync{
   fun nodi(ctx:Context)=Tasks.await(Wearable.getNodeClient(ctx).connectedNodes,10,TimeUnit.SECONDS)
   fun diagnostica(ctx:Context):String{
     val sb=StringBuilder()
-    sb.append("App telefono: ").append(ctx.packageName).append("
-")
-    try{ val local=Tasks.await(Wearable.getNodeClient(ctx).localNode,10,TimeUnit.SECONDS); sb.append("Telefono nodo: ").append(local.displayName).append(" (").append(local.id.take(8)).append(")
-") }catch(e:Exception){ sb.append("Nodo locale: ERRORE ").append(e.message).append("
-") }
+    sb.append("App telefono: ").append(ctx.packageName).append("\n")
+    try{ val local=Tasks.await(Wearable.getNodeClient(ctx).localNode,10,TimeUnit.SECONDS); sb.append("Telefono nodo: ").append(local.displayName).append(" (").append(local.id.take(8)).append(")\n") }catch(e:Exception){ sb.append("Nodo locale: ERRORE ").append(e.message).append("\n") }
     try{ val n=nodi(ctx); if(n.isEmpty()) sb.append("Watch collegato: NESSUNO
-Controlla: watch acceso, Bluetooth, stessa app Wear Student installata sul watch (versione nuova), telefono e watch accoppiati.
-") else n.forEach{sb.append("Watch collegato: ").append(it.displayName).append(" (").append(it.id.take(8)).append(") vicino=").append(it.isNearby).append("
-")} }catch(e:Exception){ sb.append("NodeClient: ERRORE ").append(e.javaClass.simpleName).append(" ").append(e.message).append("
-") }
-    try{ val cap=Tasks.await(Wearable.getCapabilityClient(ctx).getCapability("wear_student_sync",CapabilityClient.FILTER_REACHABLE),10,TimeUnit.SECONDS); sb.append("Capability wear_student_sync: ").append(cap.nodes.size).append(" nodo/i
-"); if(cap.nodes.isEmpty()) sb.append("(se il watch e collegato ma qui e 0: sul watch c'e la vecchia app o firma diversa: disinstalla e reinstalla entrambi i nuovi APK)
-") }catch(e:Exception){ sb.append("Capability: ERRORE ").append(e.message).append("
-") }
+Controlla: watch acceso, Bluetooth, stessa app Wear Student installata sul watch (versione nuova), telefono e watch accoppiati.\n") else n.forEach{sb.append("Watch collegato: ").append(it.displayName).append(" (").append(it.id.take(8)).append(") vicino=").append(it.isNearby).append("\n")} }catch(e:Exception){ sb.append("NodeClient: ERRORE ").append(e.javaClass.simpleName).append(" ").append(e.message).append("\n") }
+    try{ val cap=Tasks.await(Wearable.getCapabilityClient(ctx).getCapability("wear_student_sync",CapabilityClient.FILTER_REACHABLE),10,TimeUnit.SECONDS); sb.append("Capability wear_student_sync: ").append(cap.nodes.size).append(" nodo/i\n"); if(cap.nodes.isEmpty()) sb.append("(se il watch e collegato ma qui e 0: sul watch c'e la vecchia app o firma diversa: disinstalla e reinstalla entrambi i nuovi APK)\n") }catch(e:Exception){ sb.append("Capability: ERRORE ").append(e.message).append("\n") }
     return sb.toString()}
   fun ping(ctx:Context):String{ val n=nodi(ctx); if(n.isEmpty()) return "Watch non trovato: nessun nodo collegato"
     var ok=0; for(node in n){ try{ Tasks.await(Wearable.getMessageClient(ctx).sendMessage(node.id,"/wear-student/message","ping".toByteArray()),10,TimeUnit.SECONDS); ok++ }catch(e:Exception){ Log.w("WatchSync","ping",e) } }
