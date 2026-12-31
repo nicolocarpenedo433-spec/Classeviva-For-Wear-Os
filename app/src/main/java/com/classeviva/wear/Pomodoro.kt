@@ -181,7 +181,7 @@ fun PomodoroCard(materie: List<String> = emptyList()) {
     }
 
     Card(onClick = {}, modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(backgroundColor = VerdeScuro)) {
+        backgroundPainter = CardDefaults.cardBackgroundPainter(startBackgroundColor = VerdeScuro)) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
             Text("${state.fase} · ciclo ${state.ciclo}/4", fontSize = 13.sp, color = VerdeChiaro)
             if (state.materia.isNotBlank())
