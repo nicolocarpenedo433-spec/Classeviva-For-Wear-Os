@@ -180,7 +180,7 @@ fun PomodoroCard(materie: List<String> = emptyList()) {
         if (s.attivo) PomodoroService.start(context) else PomodoroService.stop(context)
     }
 
-    Card(onClick = {}, modifier = Modifier.fillMaxWidth(),
+    GreenCard(onClick = {}, modifier = Modifier.fillMaxWidth(),
         backgroundPainter = CardDefaults.cardBackgroundPainter(startBackgroundColor = VerdeScuro)) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
             Text("${state.fase} · ciclo ${state.ciclo}/4", fontSize = 13.sp, color = VerdeChiaro)
@@ -199,14 +199,14 @@ fun PomodoroCard(materie: List<String> = emptyList()) {
             }
             Spacer(Modifier.height(6.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Chip(onClick = {
+                GreenChip(onClick = {
                     if (state.attivo) applica(state.copy(attivo = false,
                         rimanentiSec = rimanenti, fineEpoch = 0))
                     else applica(state.copy(attivo = true,
                         fineEpoch = System.currentTimeMillis() + rimanenti * 1000L))
                 }, label = { Text(if (state.attivo) "Pausa" else "Avvia", fontSize = 15.sp) },
                     colors = chipColorsCompat(backgroundColor = Verde))
-                Chip(onClick = { applica(PomodoroState.reset(state)) },
+                GreenChip(onClick = { applica(PomodoroState.reset(state)) },
                     label = { Text("Reset", fontSize = 15.sp) },
                     colors = chipColorsCompat(backgroundColor = VerdeMedio))
             }
@@ -216,7 +216,7 @@ fun PomodoroCard(materie: List<String> = emptyList()) {
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     materie.take(3).forEach { m ->
                         val sel = state.materia == m
-                        Chip(onClick = { applica(state.copy(materia = if (sel) "" else m)) },
+                        GreenChip(onClick = { applica(state.copy(materia = if (sel) "" else m)) },
                             label = { Text(m, fontSize = 12.sp) },
                             colors = chipColorsCompat(
                                 backgroundColor = if (sel) VerdeChiaro else Verde,
@@ -226,7 +226,7 @@ fun PomodoroCard(materie: List<String> = emptyList()) {
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     materie.drop(3).take(3).forEach { m ->
                         val sel = state.materia == m
-                        Chip(onClick = { applica(state.copy(materia = if (sel) "" else m)) },
+                        GreenChip(onClick = { applica(state.copy(materia = if (sel) "" else m)) },
                             label = { Text(m, fontSize = 12.sp) },
                             colors = chipColorsCompat(
                                 backgroundColor = if (sel) VerdeChiaro else Verde,
@@ -241,7 +241,7 @@ fun PomodoroCard(materie: List<String> = emptyList()) {
                     PomodoroState.PRESETS.forEach { preset ->
                         val selected = state.studioMin == preset.studioMin &&
                             state.pausaMin == preset.pausaMin
-                        Chip(onClick = {
+                        GreenChip(onClick = {
                             applica(PomodoroState.reset(state, preset.studioMin, preset.pausaMin))
                         }, label = { Text(preset.nome, fontSize = 14.sp) },
                             colors = chipColorsCompat(
@@ -253,12 +253,12 @@ fun PomodoroCard(materie: List<String> = emptyList()) {
                 Text("Personalizzato: studio ${state.studioMin} min", fontSize = 12.sp,
                     color = VerdePallido)
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Chip(onClick = {
+                    GreenChip(onClick = {
                         val m = (state.studioMin - 5).coerceAtLeast(10)
                         applica(PomodoroState.reset(state, m, (m / 5).coerceAtLeast(2)))
                     }, label = { Text("-5", fontSize = 15.sp) },
                         colors = chipColorsCompat(backgroundColor = Verde))
-                    Chip(onClick = {
+                    GreenChip(onClick = {
                         val m = (state.studioMin + 5).coerceAtMost(90)
                         applica(PomodoroState.reset(state, m, (m / 5).coerceAtLeast(2)))
                     }, label = { Text("+5", fontSize = 15.sp) },
