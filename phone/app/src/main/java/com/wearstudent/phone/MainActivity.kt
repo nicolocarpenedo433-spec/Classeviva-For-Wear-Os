@@ -171,7 +171,6 @@ fun fmtMedia(m:Double):String=if(m==0.0)"—" else String.format(Locale.ITALIAN,
   OutlinedTextField(testo,{testo=it},label={Text("Testo (una riga per schermata watch)")},modifier=Modifier.fillMaxWidth(),minLines=4)
   Spacer(Modifier.height(8.dp))
   GlassButton("Salva bigliettino",Modifier.fillMaxWidth(),true){if(titolo.isNotBlank()&&testo.isNotBlank()){salva(bigliettini+Bigliettino(titolo,materia,PdfTools.schermateWatch(testo)));titolo="";materia="";testo=""}}}}
-}
 @Composable fun Pomo(secondi:Int,attivo:Boolean,pausa:Boolean,toggle:()->Unit,reset:()->Unit,focus:()->Unit,riposo:()->Unit){
  Titolo("Pomodoro");Sottotitolo(if(pausa)"Pausa: respira 🌿" else "Focus: 25 minuti di studio")
  GlassCard(Modifier.fillMaxWidth()){Text("${secondi/60}:${String.format("%02d",secondi%60)}",color=Ink,fontSize=64.sp,fontWeight=FontWeight.ExtraBold);GlassButton(if(attivo)"❚❚ Pausa" else "▶ Start",Modifier.fillMaxWidth(),true){toggle()}}
