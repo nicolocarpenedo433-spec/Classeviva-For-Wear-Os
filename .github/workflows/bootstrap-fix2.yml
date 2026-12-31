@@ -1,0 +1,29 @@
+name: Bootstrap Fix2
+on:
+  push:
+    paths: [".github/workflows/bootstrap-fix2.yml"]
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import pathlib,re
+          for p,path in [('phone/app/build.gradle.kts','../../signing/wearstudent-debug.keystore'),('app/build.gradle.kts','../signing/wearstudent-debug.keystore')]:
+              f=pathlib.Path(p);s=f.read_text()
+              if 'create("shared")' not in s:
+                  block='    signingConfigs { create("shared") { storeFile = file("'+path+'"); storePassword = "android"; keyAlias = "androiddebugkey"; keyPassword = "android" } }\n'
+                  s2=re.sub(r'(?m)^(\s*buildTypes \{)',block+r'\1',s,count=1)
+                  print(p,'inserted',s2!=s);s=s2
+              f.write_text(s)
+          PY
+          ls -l signing/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/bootstrap-fix2.yml
+          git add -A
+          git commit -m "Wear Student: signingConfig shared telefono e watch"
+          git push
