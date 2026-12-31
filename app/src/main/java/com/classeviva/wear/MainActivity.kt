@@ -92,7 +92,7 @@ fun App() {
                                 label = { Text(s.label, fontSize = 12.sp,
                                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal) },
                                 colors = ChipDefaults.chipColors(
-                                    backgroundColor = if (selected) VerdeChiaro else VerdeScuro,
+                                    startBackgroundColor = if (selected) VerdeChiaro else VerdeScuro,
                                     contentColor = if (selected) Sfondo else Color.White))
                         }
                     }
@@ -103,7 +103,7 @@ fun App() {
                                 label = { Text(s.label, fontSize = 12.sp,
                                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal) },
                                 colors = ChipDefaults.chipColors(
-                                    backgroundColor = if (selected) VerdeChiaro else VerdeScuro,
+                                    startBackgroundColor = if (selected) VerdeChiaro else VerdeScuro,
                                     contentColor = if (selected) Sfondo else Color.White))
                         }
                     }
@@ -121,7 +121,7 @@ fun App() {
                         item {
                             Card(onClick = { schermata = Schermata.OGGI },
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
-                                colors = CardDefaults.cardColors(backgroundColor = Verde)) {
+                                backgroundPainter = CardDefaults.cardBackgroundPainter(startBackgroundColor = Verde)) {
                                 Text("Prossima lezione", fontSize = 12.sp, color = VerdePallido)
                                 if (st != null) {
                                     Text(st.lezione.materia, fontSize = 19.sp,
@@ -134,7 +134,7 @@ fun App() {
                         item {
                             Card(onClick = { schermata = Schermata.VERIFICHE },
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
-                                colors = CardDefaults.cardColors(backgroundColor = VerdeScuro)) {
+                                backgroundPainter = CardDefaults.cardBackgroundPainter(startBackgroundColor = VerdeScuro)) {
                                 Text("Prossima verifica", fontSize = 12.sp, color = VerdePallido)
                                 if (test != null) {
                                     Text(test.materia, fontSize = 18.sp,
@@ -171,7 +171,7 @@ fun App() {
                             }
                             val fg = if (v.media < 6.0) Sfondo else Color.White
                             Card(onClick = {}, modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
-                                colors = CardDefaults.cardColors(backgroundColor = bg)) {
+                                backgroundPainter = CardDefaults.cardBackgroundPainter(startBackgroundColor = bg)) {
                                 Row(Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically) {
@@ -197,7 +197,7 @@ fun App() {
                         item { SectionTitle("Statistiche studio") }
                         item {
                             Card(onClick = {}, modifier = Modifier.fillMaxWidth(),
-                                colors = CardDefaults.cardColors(backgroundColor = VerdeScuro)) {
+                                backgroundPainter = CardDefaults.cardBackgroundPainter(startBackgroundColor = VerdeScuro)) {
                                 Text("Oggi: ${StudyStats.minutiOggi(context)} min · " +
                                     "${StudyStats.cicliOggi(context)} cicli Pomodoro",
                                     fontSize = 16.sp, color = Color.White)
@@ -226,8 +226,8 @@ fun App() {
                         item { SectionTitle("Prossima lezione") }
                         item {
                             Card(onClick = {}, modifier = Modifier.fillMaxWidth(),
-                                colors = CardDefaults.cardColors(
-                                    backgroundColor = if (st?.inCorso == true) Verde else VerdeScuro)) {
+                                backgroundPainter = CardDefaults.cardBackgroundPainter(
+                                    startBackgroundColor = if (st?.inCorso == true) Verde else VerdeScuro)) {
                                 if (st != null) {
                                     Text(st.lezione.materia, fontSize = 19.sp,
                                         fontWeight = FontWeight.Bold, color = Color.White)
@@ -293,7 +293,7 @@ fun App() {
                             }
                             val fg = if (giorni <= 1) Sfondo else Color.White
                             Card(onClick = {}, modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
-                                colors = CardDefaults.cardColors(backgroundColor = bg)) {
+                                backgroundPainter = CardDefaults.cardBackgroundPainter(startBackgroundColor = bg)) {
                                 Row(Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically) {
@@ -321,7 +321,7 @@ fun App() {
                         items(aperte) { t ->
                             Card(onClick = { doneTasks = LocalPrefs.toggleTask(context, t) },
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
-                                colors = CardDefaults.cardColors(backgroundColor = VerdeScuro)) {
+                                backgroundPainter = CardDefaults.cardBackgroundPainter(startBackgroundColor = VerdeScuro)) {
                                 Text("○ ${t.titolo}", fontSize = 15.sp, color = Color.White)
                                 val sub = listOf(t.materia,
                                     if (t.scadenza.isNotBlank())
@@ -336,7 +336,7 @@ fun App() {
                             items(fatte) { t ->
                                 Card(onClick = { doneTasks = LocalPrefs.toggleTask(context, t) },
                                     modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
-                                    colors = CardDefaults.cardColors(backgroundColor = Verde)) {
+                                    backgroundPainter = CardDefaults.cardBackgroundPainter(startBackgroundColor = Verde)) {
                                     Text("✓ ${t.titolo}", fontSize = 14.sp, color = VerdePallido,
                                         textDecoration = TextDecoration.LineThrough)
                                 }
@@ -351,12 +351,12 @@ fun App() {
                                 Chip(onClick = { flashMode = false },
                                     label = { Text("Schede", fontSize = 14.sp) },
                                     colors = ChipDefaults.chipColors(
-                                        backgroundColor = if (!flashMode) VerdeChiaro else VerdeScuro,
+                                        startBackgroundColor = if (!flashMode) VerdeChiaro else VerdeScuro,
                                         contentColor = if (!flashMode) Sfondo else Color.White))
                                 Chip(onClick = { flashMode = true; flashShown = false },
                                     label = { Text("Ripasso", fontSize = 14.sp) },
                                     colors = ChipDefaults.chipColors(
-                                        backgroundColor = if (flashMode) VerdeChiaro else VerdeScuro,
+                                        startBackgroundColor = if (flashMode) VerdeChiaro else VerdeScuro,
                                         contentColor = if (flashMode) Sfondo else Color.White))
                             }
                         }
@@ -370,8 +370,8 @@ fun App() {
                                 item {
                                     Card(onClick = { flashShown = !flashShown },
                                         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                                        colors = CardDefaults.cardColors(
-                                            backgroundColor = if (flashShown) VerdeChiaro else Verde)) {
+                                        backgroundPainter = CardDefaults.cardBackgroundPainter(
+                                            startBackgroundColor = if (flashShown) VerdeChiaro else Verde)) {
                                         Text(if (flashShown) card.risposta else card.domanda,
                                             fontSize = 18.sp, fontWeight = FontWeight.Bold,
                                             color = if (flashShown) Sfondo else Color.White,
@@ -409,7 +409,7 @@ fun App() {
                                     Chip(onClick = { filtroNote = m },
                                         label = { Text(m, fontSize = 12.sp) },
                                         colors = ChipDefaults.chipColors(
-                                            backgroundColor = if (selected) VerdeChiaro else VerdeScuro,
+                                            startBackgroundColor = if (selected) VerdeChiaro else VerdeScuro,
                                             contentColor = if (selected) Sfondo else Color.White))
                                 }
                             }
@@ -427,7 +427,7 @@ fun App() {
                             var espansa by remember(b.titolo) { mutableStateOf(true) }
                             Card(onClick = { espansa = !espansa },
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                                colors = CardDefaults.cardColors(backgroundColor = Verde)) {
+                                backgroundPainter = CardDefaults.cardBackgroundPainter(startBackgroundColor = Verde)) {
                                 Row(Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.SpaceBetween,
                                     verticalAlignment = Alignment.CenterVertically) {
@@ -440,7 +440,7 @@ fun App() {
                                     Chip(onClick = { favorites = LocalPrefs.toggleFavorite(context, b) },
                                         label = { Text(if (fav) "★" else "☆", fontSize = 16.sp) },
                                         colors = ChipDefaults.chipColors(
-                                            backgroundColor = if (fav) VerdeChiaro else VerdeScuro,
+                                            startBackgroundColor = if (fav) VerdeChiaro else VerdeScuro,
                                             contentColor = if (fav) Sfondo else Color.White))
                                 }
                                 if (espansa) {
