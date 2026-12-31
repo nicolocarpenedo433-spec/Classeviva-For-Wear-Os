@@ -3,7 +3,7 @@ package com.classeviva.wear
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.background
+import androidx.compose.foundation.background; import androidx.compose.foundation.clickable; import androidx.compose.foundation.shape.RoundedCornerShape; import androidx.compose.ui.draw.clip; import androidx.compose.ui.draw.paint; import androidx.compose.ui.layout.ContentScale; import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -33,9 +33,9 @@ val VerdeChiaro = Color(0xFF9EB891)
 val VerdePallido = Color(0xFFADB6AB)
 val VerdeSalvia = Color(0xFFABB6A9); val Sfondo = Color(0xFF10160F)
 
-@OptIn(ExperimentalWearMaterialApi::class) @Composable fun chipColorsCompat(backgroundColor: Color = Verde, startBackgroundColor: Color? = null, endBackgroundColor: Color? = null, contentColor: Color = Color.White): ChipColors = ChipDefaults.chipColors(backgroundColor = startBackgroundColor ?: backgroundColor, contentColor = contentColor); enum class Schermata(val label: String) {
-    HOME("Home"), OGGI("Orario"), VERIFICHE("Verif."), VOTI("Voti"),
-    TASK("Task"), NOTE("Note"), POMODORO("Pomo"), STATS("Stats")
+data class GreenChipColors(val bg: Color, val fg: Color); fun chipColorsCompat(backgroundColor: Color = Verde, startBackgroundColor: Color? = null, endBackgroundColor: Color? = null, contentColor: Color = Color.White): GreenChipColors = GreenChipColors(startBackgroundColor ?: backgroundColor, contentColor); @Composable fun GreenGreenChip(onClick: () -> Unit, modifier: Modifier = Modifier, label: @Composable () -> Unit, colors: GreenChipColors = GreenChipColors(VerdeScuro, Color.White), enabled: Boolean = true) { Box(modifier.clip(RoundedCornerShape(16.dp)).background(colors.bg).clickable(enabled = enabled) { onClick() }.padding(horizontal = 8.dp, vertical = 6.dp), contentAlignment = Alignment.Center) { CompositionLocalProvider(LocalContentColor provides colors.fg) { label() } } }; @Composable fun GreenGreenCard(onClick: () -> Unit, modifier: Modifier = Modifier, backgroundPainter: Painter? = null, content: @Composable ColumnScope.() -> Unit) { Column(modifier.clip(RoundedCornerShape(16.dp)).background(VerdeScuro).then(if (backgroundPainter != null) Modifier.paint(backgroundPainter, contentScale = ContentScale.FillBounds) else Modifier).clickable { onClick() }.padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally, content = content) }; enum class Schermata(val label: String) {
+    HOME("Home"), OGGI("Orario"), VERIFICHE("Verifiche"), VOTI("Voti"),
+    TASK("Task"), NOTE("Note"), POMODORO("Pomodoro"), STATS("Statistiche")
 }
 
 class MainActivity : ComponentActivity() {
@@ -84,11 +84,11 @@ fun App() {
                 }
                 // Navigazione: 5 pulsanti grandi, un tocco per schermata.
                 item {
-                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp),
                         modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 4.dp)) {
                         Schermata.entries.take(4).forEach { s ->
                             val selected = s == schermata
-                            Chip(onClick = { schermata = s }, modifier = Modifier.weight(1f).height(34.dp),
+                            GreenChip(onClick = { schermata = s }, modifier = Modifier.fillMaxWidth().height(44.dp),
                                 label = { Text(s.label, fontSize = 10.sp, maxLines = 1,
                                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal) },
                                 colors = chipColorsCompat(
@@ -96,10 +96,10 @@ fun App() {
                                     contentColor = if (selected) Sfondo else Color.White))
                         }
                     }
-                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp)) {
                         Schermata.entries.drop(4).forEach { s ->
                             val selected = s == schermata
-                            Chip(onClick = { schermata = s }, modifier = Modifier.weight(1f).height(34.dp),
+                            GreenChip(onClick = { schermata = s }, modifier = Modifier.fillMaxWidth().height(44.dp),
                                 label = { Text(s.label, fontSize = 10.sp, maxLines = 1,
                                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal) },
                                 colors = chipColorsCompat(
@@ -119,7 +119,7 @@ fun App() {
                                 fontSize = 28.sp, maxLines = 1, fontWeight = FontWeight.Bold, color = Color.White)
                         }
                         item {
-                            Card(onClick = { schermata = Schermata.OGGI },
+                            GreenCard(onClick = { schermata = Schermata.OGGI },
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
                                 backgroundPainter = CardDefaults.cardBackgroundPainter(startBackgroundColor = Verde)) {
                                 Text("Prossima lezione", fontSize = 12.sp, color = VerdePallido)
@@ -132,7 +132,7 @@ fun App() {
                             }
                         }
                         item {
-                            Card(onClick = { schermata = Schermata.VERIFICHE },
+                            GreenCard(onClick = { schermata = Schermata.VERIFICHE },
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
                                 backgroundPainter = CardDefaults.cardBackgroundPainter(startBackgroundColor = VerdeScuro)) {
                                 Text("Prossima verifica", fontSize = 12.sp, color = VerdePallido)
@@ -148,10 +148,10 @@ fun App() {
                         item {
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp),
                                 modifier = Modifier.fillMaxWidth()) {
-                                Chip(onClick = { schermata = Schermata.TASK }, modifier = Modifier.weight(1f).height(36.dp),
+                                GreenChip(onClick = { schermata = Schermata.TASK }, modifier = Modifier.fillMaxWidth().height(44.dp),
                                     label = { Text("$aperte task", fontSize = 12.sp, maxLines = 1) },
                                     colors = chipColorsCompat(backgroundColor = VerdeMedio))
-                                Chip(onClick = { schermata = Schermata.POMODORO }, modifier = Modifier.weight(1f).height(36.dp),
+                                GreenChip(onClick = { schermata = Schermata.POMODORO }, modifier = Modifier.fillMaxWidth().height(44.dp),
                                     label = { Text("Pomo", fontSize = 12.sp, maxLines = 1) },
                                     colors = chipColorsCompat(backgroundColor = Verde))
                             }
@@ -170,7 +170,7 @@ fun App() {
                                 else -> VerdeScuro
                             }
                             val fg = if (v.media < 6.0) Sfondo else Color.White
-                            Card(onClick = {}, modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
+                            GreenCard(onClick = {}, modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
                                 backgroundPainter = CardDefaults.cardBackgroundPainter(startBackgroundColor = bg)) {
                                 Row(Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -196,7 +196,7 @@ fun App() {
                     Schermata.STATS -> {
                         item { SectionTitle("Statistiche studio") }
                         item {
-                            Card(onClick = {}, modifier = Modifier.fillMaxWidth(),
+                            GreenCard(onClick = {}, modifier = Modifier.fillMaxWidth(),
                                 backgroundPainter = CardDefaults.cardBackgroundPainter(startBackgroundColor = VerdeScuro)) {
                                 Text("Oggi: ${StudyStats.minutiOggi(context)} min · " +
                                     "${StudyStats.cicliOggi(context)} cicli Pomodoro",
@@ -225,7 +225,7 @@ fun App() {
                         val st = SchoolLogic.lessonStatus(data, now)
                         item { SectionTitle("Prossima lezione") }
                         item {
-                            Card(onClick = {}, modifier = Modifier.fillMaxWidth(),
+                            GreenCard(onClick = {}, modifier = Modifier.fillMaxWidth(),
                                 backgroundPainter = CardDefaults.cardBackgroundPainter(
                                     startBackgroundColor = if (st?.inCorso == true) Verde else VerdeScuro)) {
                                 if (st != null) {
@@ -292,7 +292,7 @@ fun App() {
                                 else -> VerdeScuro
                             }
                             val fg = if (giorni <= 1) Sfondo else Color.White
-                            Card(onClick = {}, modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
+                            GreenCard(onClick = {}, modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
                                 backgroundPainter = CardDefaults.cardBackgroundPainter(startBackgroundColor = bg)) {
                                 Row(Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -319,7 +319,7 @@ fun App() {
                         item { Hint("Tocca una task per spuntarla") }
                         if (tasks.isEmpty()) item { Hint("Nessuna task da Notion") }
                         items(aperte) { t ->
-                            Card(onClick = { doneTasks = LocalPrefs.toggleTask(context, t) },
+                            GreenCard(onClick = { doneTasks = LocalPrefs.toggleTask(context, t) },
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
                                 backgroundPainter = CardDefaults.cardBackgroundPainter(startBackgroundColor = VerdeScuro)) {
                                 Text("○ ${t.titolo}", fontSize = 15.sp, color = Color.White)
@@ -334,7 +334,7 @@ fun App() {
                         if (fatte.isNotEmpty()) {
                             item { SectionTitle("Fatte") }
                             items(fatte) { t ->
-                                Card(onClick = { doneTasks = LocalPrefs.toggleTask(context, t) },
+                                GreenCard(onClick = { doneTasks = LocalPrefs.toggleTask(context, t) },
                                     modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
                                     backgroundPainter = CardDefaults.cardBackgroundPainter(startBackgroundColor = Verde)) {
                                     Text("✓ ${t.titolo}", fontSize = 14.sp, color = VerdePallido,
@@ -348,12 +348,12 @@ fun App() {
                         item { SectionTitle("Bigliettini") }
                         item {
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Chip(onClick = { flashMode = false },
+                                GreenChip(onClick = { flashMode = false },
                                     label = { Text("Schede", fontSize = 14.sp) },
                                     colors = chipColorsCompat(
                                         startBackgroundColor = if (!flashMode) VerdeChiaro else VerdeScuro,
                                         contentColor = if (!flashMode) Sfondo else Color.White))
-                                Chip(onClick = { flashMode = true; flashShown = false },
+                                GreenChip(onClick = { flashMode = true; flashShown = false },
                                     label = { Text("Ripasso", fontSize = 14.sp) },
                                     colors = chipColorsCompat(
                                         startBackgroundColor = if (flashMode) VerdeChiaro else VerdeScuro,
@@ -368,7 +368,7 @@ fun App() {
                                 val card = cards[idx]
                                 item { Hint("${card.materia} · ${idx + 1}/${cards.size}") }
                                 item {
-                                    Card(onClick = { flashShown = !flashShown },
+                                    GreenCard(onClick = { flashShown = !flashShown },
                                         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
                                         backgroundPainter = CardDefaults.cardBackgroundPainter(
                                             startBackgroundColor = if (flashShown) VerdeChiaro else Verde)) {
@@ -383,12 +383,12 @@ fun App() {
                                 }
                                 item {
                                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                        Chip(onClick = {
+                                        GreenChip(onClick = {
                                             flashIndex = (idx - 1 + cards.size) % cards.size
                                             flashShown = false
                                         }, label = { Text("← Prima", fontSize = 14.sp) },
                                             colors = chipColorsCompat(backgroundColor = VerdeScuro))
-                                        Chip(onClick = {
+                                        GreenChip(onClick = {
                                             flashIndex = (idx + 1) % cards.size
                                             flashShown = false
                                         }, label = { Text("Dopo →", fontSize = 14.sp) },
@@ -402,11 +402,11 @@ fun App() {
                         val materie = listOf("Tutte", "★") +
                             data.bigliettini.map { it.materia }.filter { it.isNotBlank() }.distinct()
                         item {
-                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            Column(verticalArrangement = Arrangement.spacedBy(6.dp),
                                 modifier = Modifier.padding(vertical = 4.dp)) {
                                 materie.take(5).forEach { m ->
                                     val selected = m == filtroNote
-                                    Chip(onClick = { filtroNote = m },
+                                    GreenChip(onClick = { filtroNote = m },
                                         label = { Text(m, fontSize = 12.sp) },
                                         colors = chipColorsCompat(
                                             startBackgroundColor = if (selected) VerdeChiaro else VerdeScuro,
@@ -425,7 +425,7 @@ fun App() {
                         items(note) { b ->
                             val fav = LocalPrefs.noteKey(b) in favorites
                             var espansa by remember(b.titolo) { mutableStateOf(true) }
-                            Card(onClick = { espansa = !espansa },
+                            GreenCard(onClick = { espansa = !espansa },
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
                                 backgroundPainter = CardDefaults.cardBackgroundPainter(startBackgroundColor = Verde)) {
                                 Row(Modifier.fillMaxWidth(),
@@ -437,7 +437,7 @@ fun App() {
                                         Text(b.titolo, fontSize = 17.sp,
                                             fontWeight = FontWeight.Bold, color = Color.White)
                                     }
-                                    Chip(onClick = { favorites = LocalPrefs.toggleFavorite(context, b) },
+                                    GreenChip(onClick = { favorites = LocalPrefs.toggleFavorite(context, b) },
                                         label = { Text(if (fav) "★" else "☆", fontSize = 16.sp) },
                                         colors = chipColorsCompat(
                                             startBackgroundColor = if (fav) VerdeChiaro else VerdeScuro,
@@ -470,7 +470,7 @@ fun App() {
 
                 item {
                     Spacer(Modifier.height(10.dp))
-                    Chip(onClick = {
+                    GreenChip(onClick = {
                         scope.launch {
                             status = "Aggiorno..."
                             val ok = withContext(Dispatchers.IO) { SchoolRepository.refresh(context) }
