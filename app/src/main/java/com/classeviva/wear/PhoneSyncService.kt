@@ -1,6 +1,9 @@
 
 package com.classeviva.wear
 import android.content.Intent
+import android.widget.Toast
+import android.os.Handler
+import android.os.Looper
 import com.google.android.gms.wearable.DataEvent
 import com.google.android.gms.wearable.DataEventBuffer
 import com.google.android.gms.wearable.DataMapItem
@@ -12,5 +15,5 @@ class PhoneSyncService:WearableListenerService(){
   override fun onMessageReceived(e:MessageEvent){ val t=String(e.data); if(t.startsWith("{")) salva(t) }
   private fun salva(json:String){ try{ val o=JSONObject(json); if(!o.has("orario") && !o.has("task") && !o.has("bigliettini")) return
     getSharedPreferences("school_data",MODE_PRIVATE).edit().putString("json",json).putLong("ts",System.currentTimeMillis()).apply()
-    sendBroadcast(Intent("com.wearstudent.SYNC").setPackage(packageName)) }catch(e:Exception){} }
+    sendBroadcast(Intent("com.wearstudent.SYNC").setPackage(packageName)); Handler(Looper.getMainLooper()).post{Toast.makeText(this,"Ricevuto dal telefono ✅",Toast.LENGTH_LONG).show()} }catch(e:Exception){} }
 }

@@ -11,8 +11,8 @@ android {
         applicationId = "com.wearstudent"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1-liquid"
+        versionCode = 3
+        versionName = "1.2-watch"
     }
     signingConfigs { create("shared") { storeFile = file("../../signing/wearstudent-debug.keystore"); storePassword = "android"; keyAlias = "androiddebugkey"; keyPassword = "android" } }
     buildTypes { release { isMinifyEnabled = false } }

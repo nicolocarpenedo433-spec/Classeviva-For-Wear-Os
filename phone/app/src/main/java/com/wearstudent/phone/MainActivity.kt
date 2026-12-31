@@ -1,6 +1,7 @@
 package com.wearstudent.phone
 
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -30,6 +31,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -40,7 +42,7 @@ import java.util.Locale
 
 enum class Schermata(val label:String,val icona:String){
  HOME("Home","⌂"),TASK("Task","✓"),PDF("PDF","▤"),BIGLIETTINI("Note","✎"),POMODORO("Pomo","◷"),
- VERIFICHE("Verifiche","▦"),VOTI("Voti","★"),ORARIO("Orario","◴"),CERCA("Cerca","⌕")
+ VERIFICHE("Verifiche","▦"),VOTI("Voti","★"),ORARIO("Orario","◴"),CERCA("Cerca","⌕"),WATCH("Watch","⌚")
 }
 class MainActivity:ComponentActivity(){override fun onCreate(s:Bundle?){super.onCreate(s);setContent{WearStudentTheme{App()}}}}
 
@@ -66,7 +68,7 @@ fun fmtMedia(m:Double):String=if(m==0.0)"—" else String.format(Locale.ITALIAN,
  LaunchedEffect(attivo){while(attivo&&secondi>0){delay(1000);secondi--};if(attivo&&secondi==0){attivo=false;pausa=!pausa;secondi=if(pausa)5*60 else 25*60}}
  LaunchedEffect(Unit){val d=withContext(Dispatchers.IO){Sync.scarica(ctx)};if(d!=null){dati=d;stato="Aggiornato da Notion (GitHub)"}}
  fun aggiorna(){scope.launch{stato="Aggiorno da Notion…";val d=withContext(Dispatchers.IO){Sync.scarica(ctx)};if(d!=null){dati=d;stato="Aggiornato da Notion (GitHub)"}else stato="Offline: uso la cache"}}
- fun inviaWatch(){scope.launch{stato="Invio al watch…";stato=try{withContext(Dispatchers.IO){WatchSync.invia(ctx,dati,bigliettini)}}catch(e:Exception){"Errore invio watch: ${e.message}"}}}
+ fun inviaWatch(){stato="Invio al watch…";Toast.makeText(ctx,"Invio al watch…",Toast.LENGTH_SHORT).show();scope.launch{val r=try{withTimeoutOrNull(25000){withContext(Dispatchers.IO){WatchSync.invia(ctx,dati,bigliettini)}}?:"Timeout invio watch: apri Stato watch"}catch(e:Exception){"Errore invio watch: ${e.message}"};stato=r;Toast.makeText(ctx,r,Toast.LENGTH_LONG).show()}}
  SfondoApp{
   Column(Modifier.fillMaxSize().padding(horizontal=18.dp).padding(top=44.dp,bottom=150.dp).verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(14.dp)){
    when(schermata){
@@ -79,6 +81,7 @@ fun fmtMedia(m:Double):String=if(m==0.0)"—" else String.format(Locale.ITALIAN,
     Schermata.BIGLIETTINI->Note(bigliettini,{bigliettini=it;ArchivioLocale.salva(ctx,it)},{inviaWatch()},stato)
     Schermata.POMODORO->Pomo(secondi,attivo,pausa,{attivo=!attivo},{attivo=false;pausa=false;secondi=25*60},{pausa=false;secondi=25*60},{pausa=true;secondi=5*60})
     Schermata.CERCA->Cerca(dati,bigliettini){schermata=it}
+    Schermata.WATCH->StatoWatch(stato,{inviaWatch()})
    }
   }
   // Mini-barra tipo player sopra la navigazione
@@ -118,7 +121,7 @@ fun fmtMedia(m:Double):String=if(m==0.0)"—" else String.format(Locale.ITALIAN,
  Text(LocalDate.now().format(DateTimeFormatter.ofPattern("EEEE d MMMM",Locale.ITALIAN)).replaceFirstChar{it.uppercase()},color=InkSoft,fontWeight=FontWeight.Bold,fontSize=14.sp)
  Titolo("$saluto 👋")
  Sottotitolo("Wear Student · l'app per chi \"studia\" davvero")
- Text(stato,color=Rain700,fontSize=13.sp,fontWeight=FontWeight.Bold)
+ GlassCard(Modifier.fillMaxWidth()){Text("⌚ Stato invio",color=Rain700,fontSize=12.sp,fontWeight=FontWeight.ExtraBold);Text(stato,color=Ink,fontSize=15.sp,fontWeight=FontWeight.Bold)}
  val pl=prossimaLezione(dati);val pv=prossimaVerifica(dati);val tasks=prossimeTask(dati);val oggi=tasks.filter{str(it,"scadenza","data").take(10)==LocalDate.now().toString()}
  GlassCard(Modifier.fillMaxWidth()){
   Text("PROSSIMA LEZIONE",color=Rain700,fontSize=12.sp,fontWeight=FontWeight.ExtraBold)
@@ -133,7 +136,7 @@ fun fmtMedia(m:Double):String=if(m==0.0)"—" else String.format(Locale.ITALIAN,
  Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp)){
   GlassButton("⌚ Invia al watch",Modifier.weight(1f),true){invia()};GlassButton("↻ Notion",Modifier.weight(1f)){aggiorna()}}
  Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp)){
-  GlassButton("▤ PDF",Modifier.weight(1f)){go(Schermata.PDF)};GlassButton("✎ Bigliettini",Modifier.weight(1f)){go(Schermata.BIGLIETTINI)}}
+  GlassButton("⌚ Stato watch",Modifier.weight(1f)){go(Schermata.WATCH)};GlassButton("▤ PDF",Modifier.weight(1f)){go(Schermata.PDF)};GlassButton("✎ Bigliettini",Modifier.weight(1f)){go(Schermata.BIGLIETTINI)}}
  Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp)){
   GlassButton("▦ Verifiche",Modifier.weight(1f)){go(Schermata.VERIFICHE)};GlassButton("★ Voti",Modifier.weight(1f)){go(Schermata.VOTI)};GlassButton("◴ Orario",Modifier.weight(1f)){go(Schermata.ORARIO)}}
  Sezione("Task in arrivo")
@@ -187,3 +190,15 @@ fun fmtMedia(m:Double):String=if(m==0.0)"—" else String.format(Locale.ITALIAN,
  bigliettini.forEach{risultati.add("✎ ${it.titolo} · ${it.materia}" to Schermata.BIGLIETTINI)}
  risultati.filter{q.isBlank()||it.first.contains(q,true)}.take(30).forEach{r->GlassCard(Modifier.fillMaxWidth().clickable{go(r.second)}){Text(r.first,color=Ink,fontWeight=FontWeight.Bold)}}
 }
+
+@Composable fun StatoWatch(stato:String,invia:()->Unit){
+ val ctx=LocalContext.current;val scope=rememberCoroutineScope();var info by remember{mutableStateOf("Tocca Aggiorna stato")};var esito by remember{mutableStateOf(stato)}
+ fun aggiorna(){info="Controllo connessione…";scope.launch{info=try{withTimeoutOrNull(20000){withContext(Dispatchers.IO){WatchSync.diagnostica(ctx)}}?:"Timeout diagnostica"}catch(e:Exception){"Errore: ${e.message}"}}}
+ LaunchedEffect(Unit){aggiorna()}
+ Titolo("Stato watch ⌚");Sottotitolo("Connessione Bluetooth/Data Layer telefono → watch")
+ GlassCard(Modifier.fillMaxWidth()){Text(info,color=Ink,fontSize=15.sp)}
+ GlassCard(Modifier.fillMaxWidth()){Text("Ultimo invio",color=Rain700,fontSize=12.sp,fontWeight=FontWeight.ExtraBold);Text(esito,color=Ink,fontWeight=FontWeight.Bold)}
+ GlassButton("↻ Aggiorna stato",Modifier.fillMaxWidth()){aggiorna()}
+ GlassButton("Ping al watch",Modifier.fillMaxWidth()){esito="Ping…";Toast.makeText(ctx,"Ping al watch…",Toast.LENGTH_SHORT).show();scope.launch{val r=try{withTimeoutOrNull(15000){withContext(Dispatchers.IO){WatchSync.ping(ctx)}}?:"Timeout ping"}catch(e:Exception){"Errore ping: ${e.message}"};esito=r;Toast.makeText(ctx,r,Toast.LENGTH_LONG).show()}}}
+ GlassButton("⌚ Invia dati al watch",Modifier.fillMaxWidth(),true){invia()}
+ GlassCard(Modifier.fillMaxWidth()){Text("Se dice Watch non trovato o capability 0:",color=Ink,fontWeight=FontWeight.ExtraBold);Text("1. Disinstalla la vecchia Wear Student da telefono E watch.\n2. Installa i nuovi APK di questa build su entrambi (stesso applicationId com.wearstudent, stessa firma).\n3. Watch acceso e accoppiato via Bluetooth/Wi-Fi.\n4. Riapri qui e tocca Aggiorna stato.",color=InkSoft)}}
