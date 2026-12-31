@@ -1,4 +1,4 @@
-# ClasseVivaWear 3.0
+# Wear Student
 
 Client Wear OS moderno in Kotlin + Jetpack Compose pensato per schermi circolari AMOLED, con **notifiche voti e verifiche in background (WorkManager)**, **grafici andamento per materia**, **calcolatore obiettivo media**, **assenze**, **note/bacheca** e compilazione **Release ottimizzata (R8)** via GitHub Actions.
 
@@ -15,11 +15,11 @@ Il workflow `.github/workflows/build-apk.yml` usa l'Android SDK preinstallato su
 
 > **Nota:** prima di installare la v3.0 sopra una versione precedente compilata su GitHub, disinstalla la vecchia `CVV Wear` dallo smartwatch (ogni run firma con una chiave debug generata al momento).
 
-## v4.0 Student OS (senza login ClasseViva)
+## v5.0 Wear Student (senza login ClasseViva)
 Il login ClasseViva è stato rimosso. L'app è collegata a Notion in modo sicuro:
 Muse legge lo Student OS (Verifiche, Task, Orario, Bigliettini), genera
 `school-data.json` (script `genera-json-da-notion.py`) e lo pubblica; l'app lo
-scarica da sola ogni 3 ore dall'URL `DATA_URL` in `SchoolData.kt`, con cache
+scarica da sola ogni 3 ore da https://raw.githubusercontent.com/nicolocarpenedo433-spec/Wear-Student/main/school-data.json (`DATA_URL` in `SchoolData.kt`), con cache
 locale e dati di fallback. Nessun token Notion dentro l'APK.
 Funzioni: orario oggi/prossima lezione, verifiche, task, bigliettini,
 Pomodoro 25/5 (pausa lunga dopo 4 cicli, vibrazione), Tile "Oggi a scuola",
