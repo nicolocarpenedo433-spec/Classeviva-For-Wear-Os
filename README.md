@@ -1,4 +1,4 @@
-# Wear Student
+"Wear Student" l'app per chi "studia" davvero
 
 Client Wear OS moderno in Kotlin + Jetpack Compose pensato per schermi circolari AMOLED, con **notifiche voti e verifiche in background (WorkManager)**, **grafici andamento per materia**, **calcolatore obiettivo media**, **assenze**, **note/bacheca** e compilazione **Release ottimizzata (R8)** via GitHub Actions.
 
