@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">CVV Wear</string>
+    <string name="app_name">Student OS</string>
+    <string name="tile_label">Oggi a scuola</string>
+    <string name="complication_label">Prossima lezione</string>
+    <string name="tile_tests_label">Verifiche</string>
+    <string name="complication_test_label">Prossima verifica</string>
+    <string name="complication_tasks_label">Task aperte</string>
 </resources>

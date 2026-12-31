@@ -1,0 +1,412 @@
+{
+  "aggiornato_il": "2026-12-31",
+  "orario": {
+    "lun": [
+      {
+        "inizio": "08:10",
+        "fine": "09:00",
+        "materia": "Scienze Motorie",
+        "aula": "Pal1"
+      },
+      {
+        "inizio": "09:00",
+        "fine": "10:00",
+        "materia": "Scienze Motorie",
+        "aula": "Pal1"
+      },
+      {
+        "inizio": "10:00",
+        "fine": "11:00",
+        "materia": "Matematica",
+        "aula": "B_17"
+      },
+      {
+        "inizio": "11:00",
+        "fine": "12:00",
+        "materia": "TTRG",
+        "aula": "B_17"
+      },
+      {
+        "inizio": "12:00",
+        "fine": "13:00",
+        "materia": "Storia",
+        "aula": "B_17"
+      },
+      {
+        "inizio": "13:00",
+        "fine": "14:00",
+        "materia": "Biologia",
+        "aula": "B_17"
+      }
+    ],
+    "mar": [
+      {
+        "inizio": "08:10",
+        "fine": "09:00",
+        "materia": "Italiano",
+        "aula": "B_17"
+      },
+      {
+        "inizio": "09:00",
+        "fine": "10:00",
+        "materia": "Matematica",
+        "aula": "B_17"
+      },
+      {
+        "inizio": "10:00",
+        "fine": "11:00",
+        "materia": "Inglese",
+        "aula": "B_17"
+      },
+      {
+        "inizio": "11:00",
+        "fine": "12:00",
+        "materia": "Fisica",
+        "aula": "B_17"
+      },
+      {
+        "inizio": "12:00",
+        "fine": "13:00",
+        "materia": "Italiano",
+        "aula": "B_17"
+      },
+      {
+        "inizio": "13:00",
+        "fine": "14:00",
+        "materia": "STA",
+        "aula": "B_17"
+      }
+    ],
+    "mer": [
+      {
+        "inizio": "08:10",
+        "fine": "09:00",
+        "materia": "Fisica",
+        "aula": "B_17"
+      },
+      {
+        "inizio": "09:00",
+        "fine": "10:00",
+        "materia": "TTRG",
+        "aula": "B_17"
+      },
+      {
+        "inizio": "10:00",
+        "fine": "11:00",
+        "materia": "Inglese",
+        "aula": "B_17"
+      },
+      {
+        "inizio": "11:00",
+        "fine": "12:00",
+        "materia": "Storia",
+        "aula": "B_17"
+      },
+      {
+        "inizio": "12:00",
+        "fine": "13:00",
+        "materia": "Religione",
+        "aula": "B_17"
+      },
+      {
+        "inizio": "13:00",
+        "fine": "14:00",
+        "materia": "Lab Chimica",
+        "aula": "LaC"
+      }
+    ],
+    "gio": [
+      {
+        "inizio": "08:10",
+        "fine": "09:00",
+        "materia": "Biologia",
+        "aula": "B_17"
+      },
+      {
+        "inizio": "09:00",
+        "fine": "10:00",
+        "materia": "Diritto",
+        "aula": "B_17"
+      },
+      {
+        "inizio": "10:00",
+        "fine": "11:00",
+        "materia": "Lab TTRG",
+        "aula": "Lia1"
+      },
+      {
+        "inizio": "11:00",
+        "fine": "12:00",
+        "materia": "Lab Fisica",
+        "aula": "LaF"
+      },
+      {
+        "inizio": "12:00",
+        "fine": "13:00",
+        "materia": "STA",
+        "aula": "B_17"
+      },
+      {
+        "inizio": "13:00",
+        "fine": "14:00",
+        "materia": "Matematica",
+        "aula": "B_17"
+      }
+    ],
+    "ven": [
+      {
+        "inizio": "08:10",
+        "fine": "09:00",
+        "materia": "Italiano",
+        "aula": "B_17"
+      },
+      {
+        "inizio": "09:00",
+        "fine": "10:00",
+        "materia": "Italiano",
+        "aula": "B_17"
+      },
+      {
+        "inizio": "10:00",
+        "fine": "11:00",
+        "materia": "Inglese",
+        "aula": "B_17"
+      },
+      {
+        "inizio": "11:00",
+        "fine": "12:00",
+        "materia": "Matematica",
+        "aula": "B_17"
+      },
+      {
+        "inizio": "12:00",
+        "fine": "13:00",
+        "materia": "Chimica",
+        "aula": "B_17"
+      },
+      {
+        "inizio": "13:00",
+        "fine": "14:00",
+        "materia": "Diritto",
+        "aula": "B_17"
+      },
+      {
+        "inizio": "14:10",
+        "fine": "15:00",
+        "materia": "STA",
+        "aula": "B_17"
+      },
+      {
+        "inizio": "15:00",
+        "fine": "15:50",
+        "materia": "Geografia",
+        "aula": "B_17"
+      },
+      {
+        "inizio": "15:50",
+        "fine": "16:40",
+        "materia": "Chimica",
+        "aula": "B_17"
+      }
+    ]
+  },
+  "verifiche": [
+    {
+      "materia": "Diritto",
+      "data": "2027-01-07",
+      "ora": "10:00",
+      "argomento": "Governo e organi costituzionali"
+    },
+    {
+      "materia": "Lab Chimica",
+      "data": "2027-01-13",
+      "ora": "13:00",
+      "argomento": "Soluzioni"
+    },
+    {
+      "materia": "Fisica",
+      "data": "2027-01-20",
+      "ora": "08:00",
+      "argomento": "Lavoro, potenza, energia"
+    }
+  ],
+  "task": [],
+  "bigliettini": [
+    {
+      "titolo": "Lavoro e potenza",
+      "materia": "Fisica",
+      "righe": [
+        "L = F parallela x s",
+        "P = L / t",
+        "1 W = 1 J/s",
+        "Rendimento = P utile / P spesa"
+      ]
+    },
+    {
+      "titolo": "Energia",
+      "materia": "Fisica",
+      "righe": [
+        "Ec = 1/2 m v^2",
+        "Ep = m g h",
+        "Ee = 1/2 k x^2",
+        "Em = Ec + Ep si conserva"
+      ]
+    },
+    {
+      "titolo": "Diluizioni",
+      "materia": "Chimica",
+      "righe": [
+        "C1 x V1 = C2 x V2",
+        "Moli soluto non cambiano",
+        "Pipetta: menisco a livello occhi"
+      ]
+    },
+    {
+      "titolo": "Governo",
+      "materia": "Diritto",
+      "righe": [
+        "Presidente del Consiglio + Ministri",
+        "Fiducia del Parlamento",
+        "Decreti legge: urgenza, 60 giorni"
+      ]
+    },
+    {
+      "titolo": "Presidente e Corte",
+      "materia": "Diritto",
+      "righe": [
+        "Presidente: capo dello Stato, 7 anni",
+        "Corte costituzionale: 15 giudici",
+        "Controlla le leggi vs Costituzione"
+      ]
+    }
+  ],
+  "voti": [
+    {
+      "materia": "Italiano",
+      "media": 7.4,
+      "voti": 0,
+      "periodo": "1° trimestre"
+    },
+    {
+      "materia": "Storia",
+      "media": 8.5,
+      "voti": 0,
+      "periodo": "1° trimestre"
+    },
+    {
+      "materia": "Inglese",
+      "media": 7.5,
+      "voti": 0,
+      "periodo": "1° trimestre"
+    },
+    {
+      "materia": "Matematica",
+      "media": 8.5,
+      "voti": 0,
+      "periodo": "1° trimestre"
+    },
+    {
+      "materia": "Fisica",
+      "media": 6.5,
+      "voti": 0,
+      "periodo": "1° trimestre"
+    },
+    {
+      "materia": "Chimica",
+      "media": 6.0,
+      "voti": 0,
+      "periodo": "1° trimestre"
+    },
+    {
+      "materia": "Lab Chimica",
+      "media": 7.0,
+      "voti": 0,
+      "periodo": "1° trimestre"
+    },
+    {
+      "materia": "Biologia",
+      "media": 6.25,
+      "voti": 0,
+      "periodo": "1° trimestre"
+    },
+    {
+      "materia": "STA",
+      "media": 6.63,
+      "voti": 0,
+      "periodo": "1° trimestre"
+    },
+    {
+      "materia": "Diritto",
+      "media": 7.0,
+      "voti": 0,
+      "periodo": "1° trimestre"
+    },
+    {
+      "materia": "Geografia",
+      "media": 6.5,
+      "voti": 0,
+      "periodo": "1° trimestre"
+    },
+    {
+      "materia": "Educazione Civica",
+      "media": 7.1,
+      "voti": 0,
+      "periodo": "1° trimestre"
+    },
+    {
+      "materia": "TTRG",
+      "media": 7.33,
+      "voti": 0,
+      "periodo": "1° trimestre"
+    },
+    {
+      "materia": "TTRG Lab",
+      "media": 8.25,
+      "voti": 0,
+      "periodo": "1° trimestre"
+    },
+    {
+      "materia": "Scienze Motorie",
+      "media": 6.0,
+      "voti": 0,
+      "periodo": "1° trimestre"
+    }
+  ],
+  "flashcard": [
+    {
+      "domanda": "Formula del lavoro?",
+      "risposta": "L = F parallela x s (joule)",
+      "materia": "Fisica"
+    },
+    {
+      "domanda": "Potenza e rendimento?",
+      "risposta": "P = L/t; rendimento = P utile / P spesa",
+      "materia": "Fisica"
+    },
+    {
+      "domanda": "Energia cinetica e potenziale?",
+      "risposta": "Ec=1/2 m v^2; Ep=m g h",
+      "materia": "Fisica"
+    },
+    {
+      "domanda": "Diluizione: formula?",
+      "risposta": "C1 x V1 = C2 x V2, moli soluto costanti",
+      "materia": "Chimica"
+    },
+    {
+      "domanda": "Chi compone il Governo?",
+      "risposta": "Presidente del Consiglio + Ministri, fiducia del Parlamento",
+      "materia": "Diritto"
+    },
+    {
+      "domanda": "Decreto legge?",
+      "risposta": "Urgenza del Governo, va convertito entro 60 giorni",
+      "materia": "Diritto"
+    },
+    {
+      "domanda": "Corte costituzionale?",
+      "risposta": "15 giudici, controlla le leggi rispetto alla Costituzione",
+      "materia": "Diritto"
+    }
+  ]
+}

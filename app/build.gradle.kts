@@ -12,8 +12,8 @@ android {
         applicationId = "com.classeviva.wear"
         minSdk = 30
         targetSdk = 34
-        versionCode = 3
-        versionName = "3.0"
+        versionCode = 6
+        versionName = "5.0"
     }
 
     buildTypes {
@@ -70,4 +70,9 @@ dependencies {
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("com.google.code.gson:gson:2.11.0")
+    // Tile + complicazione quadrante
+    implementation("androidx.wear.tiles:tiles:1.4.0")
+    implementation("androidx.wear.protolayout:protolayout:1.2.0")
+    implementation("androidx.wear.protolayout:protolayout-material:1.2.0")
+    implementation("androidx.wear.watchface:watchface-complications-data-source-ktx:1.2.1")
 }
