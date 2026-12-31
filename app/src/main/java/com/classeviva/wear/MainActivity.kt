@@ -63,7 +63,7 @@ fun App() {
     // Orologio interno: aggiorna countdown/stato lezione ogni 30 s, senza sprechi.
     var now by remember { mutableStateOf(LocalDateTime.now()) }
     LaunchedEffect(Unit) {
-        while (true) { delay(30_000); now = LocalDateTime.now() }
+        while (true) { delay(10_000); data = SchoolRepository.cached(context); now = LocalDateTime.now() }
     }
     LaunchedEffect(Unit) {
         val ok = withContext(Dispatchers.IO) { SchoolRepository.refresh(context) }

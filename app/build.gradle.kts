@@ -5,15 +5,15 @@ plugins {
 }
 
 android {
-    namespace = "com.classeviva.wear"
+    namespace = "com.wearstudent"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.classeviva.wear"
+        applicationId = "com.wearstudent"
         minSdk = 30
         targetSdk = 34
-        versionCode = 6
-        versionName = "5.0"
+        versionCode = 7
+        versionName = "5.3"
     }
 
     buildTypes {
@@ -22,7 +22,7 @@ android {
             isDebuggable = false
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("shared")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -75,4 +75,5 @@ dependencies {
     implementation("androidx.wear.protolayout:protolayout:1.2.0")
     implementation("androidx.wear.protolayout:protolayout-material:1.2.0")
     implementation("androidx.wear.watchface:watchface-complications-data-source-ktx:1.2.1")
+    implementation("com.google.android.gms:play-services-wearable:18.1.0")
 }
