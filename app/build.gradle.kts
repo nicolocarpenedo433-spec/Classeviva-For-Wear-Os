@@ -12,8 +12,8 @@ android {
         applicationId = "com.wearstudent"
         minSdk = 30
         targetSdk = 34
-        versionCode = 8
-        versionName = "5.4"
+        versionCode = 9
+        versionName = "5.5"
     }
     signingConfigs { create("shared") { storeFile = file("../signing/wearstudent-debug.keystore"); storePassword = "android"; keyAlias = "androiddebugkey"; keyPassword = "android" } }
 

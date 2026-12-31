@@ -35,7 +35,7 @@ val VerdeSalvia = Color(0xFFABB6A9); val Sfondo = Color(0xFF10160F)
 
 data class GreenChipColors(val bg: Color, val fg: Color); fun chipColorsCompat(backgroundColor: Color = Verde, startBackgroundColor: Color? = null, endBackgroundColor: Color? = null, contentColor: Color = Color.White): GreenChipColors = GreenChipColors(startBackgroundColor ?: backgroundColor, contentColor); @Composable fun GreenChipOld(onClick: () -> Unit, modifier: Modifier = Modifier, label: @Composable () -> Unit, colors: GreenChipColors = GreenChipColors(VerdeScuro, Color.White), enabled: Boolean = true) { Box(modifier.clip(RoundedCornerShape(16.dp)).background(colors.bg).clickable(enabled = enabled) { onClick() }.padding(horizontal = 8.dp, vertical = 6.dp), contentAlignment = Alignment.Center) { CompositionLocalProvider(LocalContentColor provides colors.fg) { label() } } }; @Composable fun GreenCardOld(onClick: () -> Unit, modifier: Modifier = Modifier, backgroundPainter: Painter? = null, content: @Composable ColumnScope.() -> Unit) { Column(modifier.clip(RoundedCornerShape(16.dp)).background(VerdeScuro).then(if (backgroundPainter != null) Modifier.paint(backgroundPainter, contentScale = ContentScale.FillBounds) else Modifier).clickable { onClick() }.padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally, content = content) }; @Composable fun GreenChip(onClick: () -> Unit, modifier: Modifier = Modifier, label: @Composable () -> Unit, colors: GreenChipColors = GreenChipColors(VerdeScuro, Color.White), enabled: Boolean = true) { Box(modifier.clip(RoundedCornerShape(16.dp)).background(colors.bg).clickable(enabled = enabled) { onClick() }.padding(horizontal = 8.dp, vertical = 6.dp), contentAlignment = Alignment.Center) { CompositionLocalProvider(LocalContentColor provides colors.fg) { label() } } }; @Composable fun GreenCard(onClick: () -> Unit, modifier: Modifier = Modifier, backgroundPainter: Painter? = null, content: @Composable ColumnScope.() -> Unit) { Column(modifier.clip(RoundedCornerShape(16.dp)).background(VerdeScuro).then(if (backgroundPainter != null) Modifier.paint(backgroundPainter, contentScale = ContentScale.FillBounds) else Modifier).clickable { onClick() }.padding(10.dp), horizontalAlignment = Alignment.CenterHorizontally, content = content) }; enum class Schermata(val label: String) {
     HOME("Home"), OGGI("Orario"), VERIFICHE("Verifiche"), VOTI("Voti"),
-    TASK("Task"), NOTE("Note"), POMODORO("Pomodoro"), STATS("Statistiche")
+    TASK("Task"), NOTE("Note"), POMODORO("Pomodoro"), STATS("Statistiche"), RICEZIONE("Ricezione")
 }
 
 class MainActivity : ComponentActivity() {
@@ -455,7 +455,25 @@ fun App() {
                         }
                     }
 
-                    Schermata.POMODORO -> {
+                    Schermata.RICEZIONE -> {
+    val prefs = context.getSharedPreferences("school_data", 0)
+    val fmt = java.text.SimpleDateFormat("dd/MM HH:mm:ss", java.util.Locale.ITALIAN)
+    val last = prefs.getLong("last_received_ts", 0L)
+    val ping = prefs.getLong("last_ping_ts", 0L)
+    item { SectionTitle("Ricezione ⌚") }
+    item { GreenCard(onClick = {}, modifier = Modifier.fillMaxWidth()) { Column {
+        Text("Ultimo invio ricevuto", color = Rain300, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+        Text(if (last == 0L) "Mai" else fmt.format(java.util.Date(last)), color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+        Text("Ultimo ping: " + if (ping == 0L) "mai" else fmt.format(java.util.Date(ping)), color = Rain200, fontSize = 12.sp)
+        Text("Dimensione: " + prefs.getInt("last_bytes", 0) + " byte", color = Rain200, fontSize = 12.sp)
+        Text("Origine: " + (prefs.getString("last_source", "-") ?: "-"), color = Rain200, fontSize = 12.sp)
+        Text("Dati aggiornati: " + data.aggiornato_il, color = Rain200, fontSize = 12.sp)
+        Text("Task: " + data.task.size + " · Bigliettini: " + data.bigliettini.size, color = Rain200, fontSize = 12.sp)
+        Text("App: " + context.packageName, color = Rain200, fontSize = 11.sp)
+    } } }
+    item { Text("Dal telefono: Stato watch → Ping, poi Invia dati. Qui deve comparire l'ora.", color = Rain200, fontSize = 12.sp, textAlign = TextAlign.Center) }
+}
+            Schermata.POMODORO -> {
                         item { SectionTitle("Pomodoro") }
                         item {
                             val materiePomo = (data.voti.map { it.materia } +
