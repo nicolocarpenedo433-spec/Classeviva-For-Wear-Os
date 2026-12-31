@@ -52,7 +52,7 @@ fun giornoKey(d:DayOfWeek):String=when(d){DayOfWeek.MONDAY->"lunedi";DayOfWeek.T
 fun lezioni(o:JSONObject?,d:LocalDate):List<JSONObject>{val or=o?.optJSONObject("orario")?:return emptyList();val a=or.optJSONArray(giornoKey(d.dayOfWeek))?:or.optJSONArray(d.dayOfWeek.name.lowercase())?:return emptyList();return (0 until a.length()).mapNotNull{a.optJSONObject(it)}.sortedBy{str(it,"inizio","ora","dalle")}}
 fun prossimaLezione(o:JSONObject?):Pair<LocalDate,JSONObject>?{val now=LocalTime.now();for(i in 0..7){val d=LocalDate.now().plusDays(i.toLong());for(l in lezioni(o,d)){val ini=str(l,"inizio","ora","dalle");if(i>0||ini.isBlank()||try{LocalTime.parse(ini.take(5))>=now}catch(e:Exception){true})return d to l}};return null}
 fun prossimaVerifica(o:JSONObject?):JSONObject?=arr(o,"verifiche").filter{giorniA(str(it,"data","scadenza"))>=0}.minByOrNull{str(it,"data","scadenza")}
-fun prossimeTask(o:JSONObject?):List<JSONObject>=arr(o,"task").sortedBy{str(it,"scadenza","data")}
+fun prossimeTask(o:JSONObject?):List<JSONObject> = arr(o,"task").sortedBy{str(it,"scadenza","data")}
 fun medie(o:JSONObject?):List<Pair<String,Double>>{val v=arr(o,"voti");if(v.isNotEmpty())return v.map{str(it,"materia","nome") to (it.optDouble("media",it.optDouble("voto",0.0)))}.filter{it.first.isNotBlank()}.sortedBy{it.second};val ob=o?.optJSONObject("voti")?:return emptyList();return ob.keys().asSequence().map{it to ob.optDouble(it)}.sortedBy{it.second}.toList()}
 fun fmtMedia(m:Double):String=if(m==0.0)"—" else String.format(Locale.ITALIAN,"%.2f",m)
 
@@ -153,7 +153,7 @@ fun fmtMedia(m:Double):String=if(m==0.0)"—" else String.format(Locale.ITALIAN,
 }
 @Composable fun Pdf(dati:JSONObject?,bigliettini:List<Bigliettino>,salva:(List<Bigliettino>)->Unit,stato:(String)->Unit,invia:()->Unit){
  val ctx=LocalContext.current;val scope=rememberCoroutineScope();var anteprima by remember{mutableStateOf("")}
- val picker=rememberLauncherForActivityResult(ActivityResultContracts.GetContent()){uri->if(uri!=null)scope.launch{stato("Leggo il PDF…");try{val testo=withContext(Dispatchers.IO){PdfTools.estraiTesto(ctx,uri)};val righe=PdfTools.schermateWatch(testo);val nome=uri.lastPathSegment?.substringAfterLast('/')?.removeSuffix(".pdf")?:"PDF";salva(bigliettini+Bigliettino(nome,"PDF",righe));anteprima=righe.take(6).joinToString("\n");stato("PDF salvato come bigliettino ($nome). Invio al watch…");invia()}catch(e:Exception){stato("Errore PDF: ${e.message}")}}}}
+ val picker=rememberLauncherForActivityResult(ActivityResultContracts.GetContent()){uri->if(uri!=null)scope.launch{stato("Leggo il PDF…");try{val testo=withContext(Dispatchers.IO){PdfTools.estraiTesto(ctx,uri)};val righe=PdfTools.schermateWatch(testo);val nome=uri.lastPathSegment?.substringAfterLast('/')?.removeSuffix(".pdf")?:"PDF";salva(bigliettini+Bigliettino(nome,"PDF",righe));anteprima=righe.take(6).joinToString("\n");stato("PDF salvato come bigliettino ($nome). Invio al watch…");invia()}catch(e:Exception){stato("Errore PDF: ${e.message}")}}}
  Titolo("PDF per il watch");Sottotitolo("Scegli un PDF: lo adatto in schermate leggibili sul watch e lo invio subito via Bluetooth.")
  GlassButton("▤ Scegli PDF",Modifier.fillMaxWidth(),true){picker.launch("application/pdf")}
  if(anteprima.isNotBlank())GlassCard(Modifier.fillMaxWidth()){Text("Anteprima watch",color=Ink,fontWeight=FontWeight.ExtraBold);Text(anteprima,color=InkSoft,fontSize=14.sp)}
