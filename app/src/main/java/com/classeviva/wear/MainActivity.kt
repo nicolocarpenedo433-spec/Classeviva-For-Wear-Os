@@ -33,7 +33,7 @@ val VerdeChiaro = Color(0xFF9EB891)
 val VerdePallido = Color(0xFFADB6AB)
 val VerdeSalvia = Color(0xFFABB6A9); val Sfondo = Color.Black
 
-@OptIn(ExperimentalWearMaterialApi::class) @Composable fun chipColorsCompat(backgroundColor: Color = Verde, startBackgroundColor: Color? = null, endBackgroundColor: Color? = null, contentColor: Color = Color.White): ChipColors = ChipDefaults.chipColors(backgroundPainter = androidx.compose.ui.graphics.painter.BrushPainter(androidx.compose.ui.graphics.SolidColor(startBackgroundColor ?: backgroundColor)), contentColor = contentColor); enum class Schermata(val label: String) {
+@OptIn(ExperimentalWearMaterialApi::class) @Composable fun chipColorsCompat(backgroundColor: Color = Verde, startBackgroundColor: Color? = null, endBackgroundColor: Color? = null, contentColor: Color = Color.White): ChipColors = ChipDefaults.chipColors(backgroundColor = startBackgroundColor ?: backgroundColor, contentColor = contentColor); enum class Schermata(val label: String) {
     HOME("Home"), OGGI("Orario"), VERIFICHE("Verif."), VOTI("Voti"),
     TASK("Task"), NOTE("Note"), POMODORO("Pomo"), STATS("Stats")
 }
